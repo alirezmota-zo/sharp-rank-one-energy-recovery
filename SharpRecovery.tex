@@ -1,0 +1,804 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{12}{10}{8}{6}
+\usepackage{amsmath,amsthm,amssymb,graphicx,xcolor,hyperref}
+\definecolor{linkblue}{RGB}{20,92,146}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Sharp recovery from rank-one energy shifts},
+ pdfauthor={Ali Reza Motavalli},pdfkeywords={Rank-one perturbation, stability, spectral measure, tensor price}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{Sharp recovery from rank-one energy shifts}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{23 December 2026\\[3pt]\small Unrefereed preprint, proposed version 1.0.0}
+\begin{document}
+\maketitle
+\vspace{-4mm}
+\begin{abstract}
+A rank-one spring changes the sum of the natural frequencies of a finite
+system. How much of its spectral measure can one hear from that change?
+For at most $n$ visible eigenvalues ($n\ge1$), any $2n$ distinct positive load increments
+suffice, or $2n-1$ if the probe norm is known. One reading below either
+threshold, two probes can agree on exactly the prescribed increments
+while occupying alternate sites of \emph{any} prescribed $2n$-point spectrum.
+For $N$ readings at the identification threshold and larger squared norm
+$M\le1$, the resolvent error on $[1,2]$ is at most a constant times
+$M^{1-N}$ times the data error. The resulting uniform exponent $1/N$
+is sharp even with fixed, separated positive sites. These statements
+extend to matching initial moments, a common nonnegative preload and
+every trace power strictly between zero and one. The observable is also
+a difference of exponentiated two-site archimedean tensor prices.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Spectral measure, rank-one perturbation, zero-point energy,
+arithmetic tensor geometry, inverse problems.\\
+\textbf{MSC 2020.} 15A18, 47A55, 70J10, 44A15.
+
+\section{Energy data and a sharp threshold}
+
+Let $A$ be a finite real symmetric positive semidefinite matrix and $b$ a real
+column. Put $A_s=A+sbb^{\mathsf T}$ for $s\ge0$. Fix an order $0<a<1$
+and a reference load $h\ge0$. With $0^a=0$, define
+\[
+ F_{A,b}(z)=\tr A_{h+z}^{\,a}-\tr A_h^{\,a},\qquad z>0.
+\]
+Only the two sums are needed. No individual perturbed eigenvalue is supplied.
+At $a=1/2$ and unit masses the reading is the change in the sum of
+normal frequencies. For positive definite stiffness, multiplying by
+$\hbar/2$ gives the change in harmonic zero-point energy. At a zero
+frequency we use the spectral sum without assuming a normalizable ground state.
+
+Write $E_x$ for the orthogonal projector of $A$ at $x$ and let
+\[
+ \mu_{A,b}=\sum_{x\in\sigma(A)}\|E_x b\|^2\delta_x,\qquad
+ R_{A,b}(t)=b^{\mathsf T}(tI+A)^{-1}b=\int\frac{\dd\mu_{A,b}(x)}{t+x},\quad t>0.
+\]
+The locations are squared frequencies. We count a repeated eigenvalue once
+and omit zero weights. Write $F_\mu$ and $R_\mu$ for these functions, as justified below.
+For two systems with measures $\mu,\nu$ and a finite set $S$ of distinct
+positive increments, if $|S|\ge|\supp(\mu-\nu)|$, then
+\begin{equation}\label{eq:short}
+ \boxed{\quad F_{A,b}\big|_S=F_{B,c}\big|_S
+   \quad\Longleftrightarrow\quad
+ b^{\mathsf T}(tI+A)^{-1}b=c^{\mathsf T}(tI+B)^{-1}c\quad(t>0).\quad}
+\end{equation}
+In particular the data on the left determine the poles and residues on
+the right within the stated class. No relative location of $S$ and the
+spectrum is required.
+
+\begin{theorem}[Readings and moments]\label{th:main}
+Let $A,B$ be as above, possibly of different dimensions. Use common
+parameters $0<a<1$, $h\ge0$ and a finite set $S\subset(0,\infty)$ of distinct
+increments. Let $k\ge0$ be an integer. For the zeroth moment use $x^0=1$
+also when $x=0$. Assume
+\[
+ b^{\mathsf T}A^j b=c^{\mathsf T}B^j c\quad(0\le j<k),
+ \qquad |S|+k\ge|\supp(\mu_{A,b}-\mu_{B,c})|.
+\]
+Then the following statements are equivalent.
+\begin{enumerate}
+\item $F_{A,b}(z)=F_{B,c}(z)$ for every $z\in S$.
+\item $\mu_{A,b}=\mu_{B,c}$.
+\item $R_{A,b}(t)=R_{B,c}(t)$ for every $t>0$.
+\end{enumerate}
+Under these conditions all nonnegative integer moments agree, and the
+two readings agree for every common choice of $0<a<1$, $h\ge0$ and $z>0$.
+\end{theorem}
+
+For support size at most $n$ in each candidate, $|S|+k\ge 2n$ suffices.
+For unknown weights on a known set of $n$ locations, $n$ replaces $2n$.
+Moment zero is the squared length of the probe. Thus a unit probe needs at
+most $2n-1$ increments when $n\ge1$. Counting readings excludes the common
+reference value. With $h>0$ the unperturbed system need never be measured.
+For example, any three positive readings with a unit probe seeing at most
+two locations determine its response at \emph{every} positive spectral parameter.
+
+The theorem gives exact identifiability in a prescribed class. It makes no
+assertion that an arbitrary list of reals comes from a system. It cannot
+recover a direction within a repeated eigenspace, the sign of a coupling or
+a mode orthogonal to the probe. The zero probe gives the zero measure.
+Without an a priori complexity bound, the finite conclusion does not follow
+from this argument.
+
+
+
+
+\begin{theorem}[Prescribed coincidences]\label{th:lower}
+Fix any $m\ge1$ distinct sites in $[0,\infty)$, any $k\ge0$ and any
+finite $S\subset(0,\infty)$ with $m=|S|+k+1$. For every $B>0$ there
+are two finite nonnegative atomic measures with combined mass $B$, carried by disjoint
+subsets of the sites, such that
+\begin{enumerate}
+\item every site is used and the two supports alternate in increasing order,
+\item moments of orders $0,\ldots,k-1$ agree and moment $k$ differs,
+\item for $z>0$, $F_\mu(z)=F_\nu(z)$ if and only if $z\in S$.
+\end{enumerate}
+For $m=1$ one of the two measures is zero.
+\end{theorem}
+
+For $m=2n$ each side has exactly $n$ atoms with strictly positive
+weights. Taking $k=0$ gives unequal norms. For $k=1$ each squared norm
+is $B/2$, which can be prescribed arbitrarily. A prescribed zero norm
+leaves only the zero measure. In general the worst-case minimum is
+$\max(2n-k,0)$ distinct increments. Below the last insufficient count
+one may enlarge the set to that count. The construction supplies common
+moment values. It need not work for a specified list of higher moments,
+which can itself force a unique answer. The zero increment always gives
+zero and carries no information.
+
+\begin{theorem}[Stability and optimal exponent]\label{th:inverse}
+Fix $a,h,k$ as above, $0\le L<\infty$ and a set $Z$ of $N\ge1$ distinct
+positive increments. Take finitely supported nonnegative measures $\mu,\nu$
+on $[0,L]$, with both masses at most one.
+Assume the first $k$ moments agree and $|\supp(\mu-\nu)|\le N+k$. Put
+\[
+ M=\max\{\mu([0,L]),\nu([0,L])\},\qquad
+ E=\max_{z\in Z}|F_\mu(z)-F_\nu(z)|,\quad
+ D=\sup_{1\le t\le2}|R_\mu(t)-R_\nu(t)|.
+\]
+There is a finite $C=C(a,h,L,Z,k)>0$, independent of the dimensions,
+sites and weights, such that
+\begin{equation}\label{eq:main}
+ \boxed{\qquad D^N\ \le\ M^{N-1}D\ \le\ C E.\qquad}
+\end{equation}
+We take $M^0=1$. If $L>0$, the uniform exponent $1/N$
+in $D\le (CE)^{1/N}$ is optimal even on any fixed set of $N+k$ distinct
+strictly positive sites in $[0,L]$. The two supports partition those
+sites and alternate in increasing order. For $N+k=2n$ this gives exactly
+$n$ on each side; no parity assumption is needed.
+\end{theorem}
+
+On unit probes, $D\le CE$. The loss of stability in \eqref{eq:main}
+arises as both norms vanish. It persists without moving the sites.
+The controlled quantity is the resolvent on a compact interval. Individual
+locations, eigenvector components and total variation require different
+estimates. We give no numerical value for $C$, which may depend strongly
+on spacings among the chosen loads.
+
+\section{The identity behind the measurements}
+
+In orthonormal coordinates let $A=\operatorname{diag}(d_i)$ and write
+$b_i$ for the coordinates of $b$. For $s\ge0$ append one row to a diagonal matrix,
+\[
+ M_s=\begin{pmatrix}\operatorname{diag}(\sqrt{d_i})\\
+               \sqrt{s}\,b^{\mathsf T}\end{pmatrix},\qquad
+ M_s^{\mathsf T}M_s=A_s.
+\]
+Add a scalar unit as a separate block to $M_s$. Take the archimedean
+two-site rule of OpenAI \cite[Theorem A.1]{adelic} with coefficient scale
+$\lambda=2a$ and separation $1-a$. The direct sum width is
+$(1-a)+\lambda/2=1$. We use natural logarithms. Denote the price of
+this augmented matrix by $P_a(s)$. In singular coordinates the defining
+formula is
+\begin{equation}\label{eq:price}
+ P_a(s)=\log\left(1+\sum_j \sigma_j(M_s)^{2a}\right).
+\end{equation}
+Indeed orthogonal changes preserve the price by contractivity in both
+directions. Zero singular blocks can be projected out and reinserted
+isometrically on their support. The scalar rule gives $2a\log\sigma$ for a
+positive scalar. At width one exponentiation turns direct sums into
+addition. The anchor contributes one, keeping the logarithm finite even at
+zero input. Formula \eqref{eq:price} also defines the observable for
+arbitrary real matrices directly, independently of any global adelic result.
+
+\begin{proposition}[Price, energy and resolvent]\label{th:price}
+Put
+\[
+ C_a=\int_0^\infty t^{a-1}\log(1+1/t)\dd t,\qquad
+ U(t)=\frac{R_{A,b}(t)}{1+hR_{A,b}(t)}.
+\]
+Then $0<C_a<\infty$ and
+\begin{equation}\label{eq:triple}
+ \boxed{\quad
+ e^{P_a(h+z)}-e^{P_a(h)}
+ = F_{A,b}(z)
+ = \frac{1}{C_a}\int_0^\infty t^{a-1}\log(1+zU(t))\dd t .
+ \quad}
+\end{equation}
+This includes $z=0$.
+\end{proposition}
+
+\begin{proof}
+The squared singular values of $M_s$ are the eigenvalues of $A_s$,
+including multiplicities. This proves the first equality.
+The integrand defining $C_a$ is positive, bounded near zero by a constant
+times $t^{a-1}(1+|\log t|)$ and bounded above by $t^{a-2}$ near infinity.
+Substitution gives
+\[
+ C_a x^a=\int_0^\infty t^{a-1}\log(1+x/t)\dd t \qquad (x\ge0)
+\]
+with both sides zero for $x=0$. Sum over the spectra at $h+z$ and $h$,
+and subtract the two finite integrals. The determinant lemma gives
+\[
+ \frac{\det(tI+A_{h+z})}{\det(tI+A_h)}
+  =\frac{1+(h+z)R_{A,b}(t)}{1+hR_{A,b}(t)}=1+zU(t).
+\]
+Taking the logarithm proves the second equality.
+\end{proof}
+
+Both $R$ and $U$ are nonnegative and nonincreasing. In particular a common
+preload preserves every crossing of two candidate response functions.
+For $R=R_{A,b}$ and $T=R_{B,c}$, put $V=T/(1+hT)$. Then
+\begin{equation}\label{eq:load}
+ U-V=\frac{R-T}{(1+hR)(1+hT)}.
+\end{equation}
+
+\section{An interpolation argument for two decreasing curves}
+
+For a positive function $w$ on $(0,\infty)$ define
+\[
+ L_z(U)=\int_0^\infty w(t)\log(1+zU(t))\dd t
+\]
+when the integrand is Lebesgue integrable. The next lemma does not require
+the curves to have derivatives or strictly decreasing inverses.
+
+\begin{lemma}[Logarithmic separation]\label{th:sep}
+Let $U,V\colon(0,\infty)\to[0,\infty)$ be nonincreasing and let
+$S\subset(0,\infty)$ be finite. Assume both integrands are integrable for
+each $z\in S$. Suppose $U(t)-V(t)=p(t)/D(t)$ with $D(t)>0$ on this
+interval and $p$ a real polynomial, either zero or of degree less than $|S|$.
+If $L_z(U)=L_z(V)$ on $S$, then $U=V$ everywhere.
+\end{lemma}
+
+\begin{proof}
+Suppose $p\ne0$. List its positive roots $r_1,\ldots,r_\ell$ with
+multiplicity. Write $u_i=U(r_i)=V(r_i)$. For a sign $\epsilon\in\{-1,1\}$
+chosen below, partial fractions give coefficients $c_z$ such that
+\[
+ H(y)=\sum_{z\in S}c_z\log(1+zy),\qquad
+ H'(y)=\epsilon\,\frac{\prod_{i=1}^{\ell}(u_i-y)}
+                          {\prod_{z\in S}(1+zy)}.
+\]
+The numerator has smaller degree than the denominator, which has simple
+negative roots. Indeed the fractions $z/(1+zy)$ span precisely these
+proper rational functions. Choose $\epsilon$ to be the constant sign of
+$p(t)/\prod_i(t-r_i)$ after cancellation on $t>0$.
+
+Fix $t>0$ with $p(t)\ne0$. If $y$ lies strictly between $U(t)$ and $V(t)$,
+then $u_i-y$ has the sign of $t-r_i$. When $t>r_i$ both endpoints
+are at most $u_i$, and when $t<r_i$ both are at least $u_i$.
+Hence $p(t)H'(y)>0$. The mean value theorem yields
+\[
+ H(U(t))-H(V(t))>0.
+\]
+At the roots the difference is zero. It follows that
+\[
+ 0<\int_0^\infty w(t)\big[H(U(t))-H(V(t))\big]\dd t
+    =\sum_{z\in S} c_z\big[L_z(U)-L_z(V)\big]=0,
+\]
+a contradiction. The argument includes repeated roots and tangencies.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Put $\mu-\nu=\sum_{i=1}^m v_i\delta_{x_i}$ with the $x_i$ distinct and
+$v_i\ne0$. If the measures coincide the readings agree by
+\eqref{eq:triple}, so assume $m>0$. We have
+\[
+ R(t)-T(t)=\frac{p(t)}{D_0(t)},\qquad
+ D_0(t)=\prod_{i=1}^m(t+x_i),\quad
+ p(t)=\sum_i v_i\prod_{j\ne i}(t+x_j).
+\]
+In particular $p(-x_i)=v_i\prod_{j\ne i}(x_j-x_i)\ne0$. This proves
+uniqueness of the measure from the resolvent.
+
+The first $k$ vanishing moments give an exact cancellation,
+\[
+ t^k p(t)=\sum_i v_i(-x_i)^k\prod_{j\ne i}(t+x_j).
+\]
+Indeed divide $t^k$ by $t+x_i$ and sum the polynomial parts with weights
+$v_i$. The coefficients are the signed moments of degrees zero through
+$k-1$. Hence $\deg p+k\le m-1$. This also excludes $k\ge m$ for a
+nonzero difference. By \eqref{eq:load}, $U-V$ has numerator $p$ with
+positive denominator $D_0(1+hR)(1+hT)$. The hypothesis gives
+$\deg p<|S|$. Apply Lemma~\ref{th:sep} to \eqref{eq:triple} with
+$w(t)=t^{a-1}$. Equality of the readings forces $U=V$, hence $R=T$,
+a contradiction. Finally $\int x^j\dd\mu=b^{\mathsf T}A^j b$ by the real
+spectral theorem. This proves the moment assertion as well.
+\end{proof}
+
+
+\section{Prescribing the last ambiguity}
+
+\begin{proof}[Proof of Theorem~\ref{th:lower}]
+Let $x_1<\dots<x_m$ be the prescribed sites. On the sphere
+$\sum_i |w_i|=B$ split $w$ into its positive and negative parts
+$\mu_w,\nu_w$ at those sites, with nonnegative masses on both sides.
+Use the $k$ moment differences and the $|S|$ reading differences as
+coordinates of a map into $\R^{m-1}$. The map is odd and continuous.
+Indeed the amplitudes are continuous square roots of masses, and the
+trace of a positive semidefinite matrix to a positive power is continuous.
+Alternatively, on $t>0$ the response is bounded by $B/t$ and the integral
+in \eqref{eq:triple} admits an integrable majorant for each fixed load.
+Borsuk--Ulam gives a zero. This step is classical. When $k\ge1$ one can
+also fix both masses at $B/2$ and apply topological Radon
+\cite[Theorem 1]{bb} to the simplex, omitting the zeroth moment.
+
+The measures differ since the supports are disjoint and $B>0$.
+By Theorem~\ref{th:main} no site can be missing, no extra positive
+increment can agree and moment $k$ must differ. For alternation,
+use the polynomial $p$ above. It has degree at most $|S|$. If it
+had a root $s\le0$, replace $p$ by $p/(t-s)$ and the denominator of
+$U-V$ by its quotient by $t-s$. This remains positive on $(0,\infty)$,
+and Lemma~\ref{th:sep} yields a contradiction. Thus $p(-x_i)$ has
+constant nonzero sign. Since
+\[
+ w_i=\frac{p(-x_i)}{\prod_{j\ne i}(x_j-x_i)},
+\]
+the signs alternate. Here $p$ is formed with the actual signed masses.
+\end{proof}
+
+\paragraph{The continuation argument checked in Lean.}
+For completeness we give the route used in the formal proof, which
+uses Brouwer's fixed point theorem. The case $m=1$ is immediate: then
+$S=\varnothing$ and $k=0$, and a mass $B$ at the sole site is separated
+from the zero measure by every positive reading. For $m>1$ the route
+also explains why one may deform
+a finite interpolation problem into the energy experiment without
+introducing a zero on the boundary.
+
+For $w\ne0$ use masses $B(\pm w_i)_+/\sum_j|w_j|$ and let $U,V$ be
+their loaded responses. Keep the raw moment coordinates
+$\sum w_i x_i^j$ throughout. With $g(t)=\sum w_i/(t+x_i)$ consider
+the linear measurements in $g$
+\[
+ Q_z(g,Y)=\sum_{t\in S} g(t)\frac{z}{1+zY(t)},\qquad z\in S .
+\]
+In the first half of a path interpolate $Y$ linearly from $1/(1+t)$
+to $(U+V)/2$. In the second half interpolate the resulting vector
+$Q$ linearly to the actual reading differences. Continuity holds on
+the punctured coefficient space.
+
+On $w_1=0$, $w\ne0$, vanishing of the moment coordinates gives a
+nonzero numerator $p$ of degree less than $|S|$ for $g$ and, up to
+positive factors, for $U-V$. When $S$ is empty this is impossible.
+Otherwise $Y$ decreases strictly in the first half, since at least one
+probe is nonzero. The construction of $H$ in Lemma~\ref{th:sep} with
+heights $Y(r_i)$ gives $g(t)H'(Y(t))>0$ at every nonroot. Some $t\in S$
+is a nonroot. Thus the scalar product of the coefficients with $Q$ is
+positive. In the second half use the common heights of $U,V$. Now the
+same test has nonnegative scalar product with $Q$ and strictly positive
+scalar product with the integral observations. No boundary vector
+vanishes along the path.
+
+Call the map $G_s(w)$, $0\le s\le1$. Its initial restriction
+$T(x)=G_0(0,x)$ is an invertible linear map on $\R^{m-1}$ by boundary
+nonvanishing. Put
+\[
+ W(x)=((1-\|x\|)_+,x),\quad s(x)=\max(0,\min(1,2-\|x\|)),\quad
+ J(x)=T^{-1}G_{s(x)}(W(x)).
+\]
+On the radius-two sphere $J(x)=x$. If $J$ never vanished,
+$x\mapsto-2J(x)/\|J(x)\|$ would be a continuous self-map of the closed
+ball with no fixed point. Hence $J$ has a zero, necessarily at
+$\|x\|<1$. There $s(x)=1$, as required.
+
+
+\section{Uniform recovery of the resolvent}
+
+We first give an explicit algebraic window bound. Write $\|p\|_c$
+for the maximum absolute coefficient of $p$.
+
+\begin{lemma}\label{th:window}
+Put $\eta_0=1$ and for integers $N\ge1$ set
+\[
+ K_N=(N+1)(3N)^N,\quad B_N=(N+1)N2^N,\quad
+ \delta_N=\frac{1}{2K_NB_N},\quad
+ \boxed{\eta_N=\delta_N/12}.
+\]
+Then $0<\eta_N\le1$ and the following property holds with $\eta=\eta_N$. For any nonzero $p$ of degree at most $N$,
+there is a closed interval $J\subset[1,2]$ of length at least $\eta$
+on which
+\[
+ |p(t)|\ge\eta\|p\|_c,\qquad
+ \frac{|t-r|}{1+r}\ge\eta\qquad
+   \text{for every positive real root $r$ of $p$}.
+\]
+\end{lemma}
+\begin{proof}
+The case $N=0$ is immediate. Let $x_i=1+i/N$ for $0\le i\le N$.
+Lagrange interpolation gives $p$ as the sum of $p(x_i)$ times the
+basis polynomials $\prod_{j\ne i}(t-x_j)/(x_i-x_j)$.
+The absolute coefficient of each basis polynomial is at most $(3N)^N$:
+each factor has sum of absolute coefficients at most $3N$, since
+$|x_i-x_j|\ge1/N$ and $x_j\le2$, and coefficient convolution is bounded
+by the product of these sums. Thus, with $P=\max_i|p(x_i)|>0$,
+$\|p\|_c\le K_N P$.
+On $[0,2]$ the factorization of the difference of two powers gives
+\[
+ |p(t)-p(x)|\le B_N\|p\|_c|t-x|.
+\]
+Choose a grid node $x$ attaining $P$. For all $t\in[0,2]$ with
+$|t-x|\le\delta_N$, one has $|p(t)|\ge P/2$.
+If $x\le2-\delta_N$, take $J=[x,x+\delta_N/2]$; otherwise
+take $J=[x-\delta_N/2,x-\delta_N/4]$. As $0<\delta_N\le1/2$,
+these intervals lie in $[1,2-\delta_N/4]$, have length at least
+$\delta_N/4$, and satisfy $|t-x|\le\delta_N/2$. Hence
+$|p(t)|\ge P/2\ge\eta_N\|p\|_c$.
+A positive root $r\le2$ must have $|r-x|>\delta_N$, so
+$|t-r|/(1+r)\ge\delta_N/6$. For $r>2$, monotonicity of
+$(r-t)/(1+r)$ in $r$ instead gives $|t-r|/(1+r)\ge(2-t)/3
+\ge\delta_N/12$. These bounds prove the assertion.
+\end{proof}
+
+\begin{proof}[Proof of the estimate in Theorem~\ref{th:inverse}]
+If $\mu=\nu$, then $D=E=0$ and the estimate is immediate. Otherwise
+$M>0$. As above write
+$R-T=p/D_0$ and $U-V=p/D_h$ with $D_h=D_0(1+hR)(1+hT)$.
+Here $\deg p<N$ and, on $[1,2]$,
+\[
+ 1\le D_0\le D_h\le (2+L)^{N+k}(1+h)^2=:H_0,\qquad 0\le U,V\le1.
+\]
+Consequently $D\le\sup_{[1,2]}|p|\le(\sum_{j=0}^N2^j)\|p\|_c$.
+Take $J,\eta$ from Lemma~\ref{th:window}. At a positive root $r$ put
+$A=R(r)=T(r)$ and $u=A/(1+hA)$. The larger mass gives $A\ge M/(r+L)$.
+Writing $P=R(t)$, one has
+\[
+ |A-P|=|t-r|\int\frac{\dd\mu(x)}{(r+x)(t+x)}
+ \ge\frac{|t-r| A}{t+L}.
+\]
+For $t\in J$, $P\le1$, so
+\begin{align*}
+ \frac{|U(t)-u|}{1+u}
+ &=\frac{|P-A|}{(1+hP)(1+(1+h)A)}\\
+ &\ge\frac{M|t-r|}{(2+L)(1+h)(r+L+1+h)}
+ \ge \frac{\eta M}{(2+L)(1+h)(1+L+h)}=:qM.
+\end{align*}
+For $P=T(t)$ the integral with $\nu$ in place of $\mu$ uses
+$T(r)=A\ge M/(r+L)$, even when the mass of $\nu$ is smaller than $M$.
+The same bound therefore holds for $V(t)$. Monotonicity places both on the same
+side of $u$, so the lower bound holds for every intermediate value.
+
+List the positive roots with multiplicity as in Lemma~\ref{th:sep},
+and put $u_i=U(r_i)$. Modify the test there by normalizing each factor,
+\begin{equation}\label{eq:test}
+ H'(y)=\sum_{z\in Z}c_z\frac{z}{1+zy}
+ =\epsilon\,\frac{\displaystyle\prod_{i=1}^{\ell}\frac{u_i-y}{1+u_i}}
+ {\prod_{z\in Z}(1+zy)} .
+\end{equation}
+The $c_z$ are bounded by a constant depending only on $Z$. Indeed
+multiplication by $1+zy$ and evaluation at $-1/z$ gives
+\[
+ |c_z|=\frac{\displaystyle\prod_i\frac{u_i+1/z}{1+u_i}}
+ {z\prod_{v\in Z\setminus\{z\}}|1-v/z|}
+ \le \frac{\max(1,1/z)^{N-1}}{z\prod_{v\in Z\setminus\{z\}}|1-v/z|}.
+\]
+The sign argument is unchanged. On $J$ the mean value theorem and the
+normalized gaps give
+\[
+ H(U(t))-H(V(t))
+ \ \ge\ \frac{\eta\|p\|_c}{H_0}
+       \frac{(qM)^{N-1}}{\prod_{z\in Z}(1+z)}.
+\]
+Here $\ell\le N-1$ and $0<qM\le1$. Outside $J$ the difference is still
+nonnegative. Integrating with $t^{a-1}$ and using its lower bound
+$2^{a-1}$ on $J$ proves
+\[
+ c\,M^{N-1}\|p\|_c\le
+ C_a\sum_{z\in Z}c_z(F_\mu(z)-F_\nu(z))
+ \le C_a E\sum_{z\in Z}|c_z|
+\]
+for a uniform $c>0$. Finally both responses lie in $[0,M]$ on $[1,2]$,
+so $D\le M$. This proves \eqref{eq:main}.
+
+\paragraph{Explicit version of the stability constant.}
+The same argument has the following fully specified constant, which
+is the one in the formal proof. Define $(B(Z),A(Z))$ recursively by
+$(B(\varnothing),A(\varnothing))=(1,1)$. When $Z\ne\varnothing$,
+let $w=\min Z$, $Z'=Z\setminus\{w\}$, $B'=B(Z')$ and $A'=A(Z')$.
+Set
+\begin{align*}
+ K &= 1+\sum_{z\in Z'}\frac{B'(1+z)}{|z-w|}
+          +\sum_{z\in Z'}\frac{B'z(1+w)}{|w(z-w)|},\\
+ B(Z)&=\max(1,K),\qquad
+ A(Z)=\min\left(\frac{w}{1+w},\frac{A'}{1+w}\right).
+\end{align*}
+These positive numbers are determined by the finite set of distinct
+positive loads. With $N=|Z|\ge1$ put
+\[
+ u=\eta_N,\quad v=\sum_{j=0}^N2^j,\quad
+ G=(2+L)(1+h)(1+L+h),\quad q=\min(1,u/G),
+\]
+and $H_0=(1+h)^2(2+L)^{N+k}$. The bound in
+Theorem~\ref{th:inverse} holds with
+\begin{equation}\label{eq:explicitC}
+ \boxed{C=\frac{v N B(Z) C_a H_0}{2^{a-1}u^2 A(Z)q^{N-1}}.}
+\end{equation}
+Here $C_a$ is the exact Mellin integral in the forward integral formula;
+the formula is independent of the unknown sites and masses. The
+constant is deliberately conservative, not a claim of efficient
+numerical conditioning.
+
+To see the recursive bounds, the separator kernel for $Z'$ is
+$H'_0(y)=\sum_{z\in Z'}c_z z/(1+zy)$ with $|c_z|\le B'$.
+For a positive root of the polynomial with common loaded height $r$,
+multiply this kernel by $(r-y)/((1+r)(1+wy))$.
+Partial fractions for each old summand give the coefficient
+$c_z(1+zr)/((1+r)(z-w))$ at $z$ and
+$-c_z z(1+wr)/((1+r)w(z-w))$ at $w$.
+Since $(1+zr)/(1+r)\le1+z$, the maximum absolute coefficient of
+the new sum is bounded by $K$. For the induction base with no positive
+roots the sign of the polynomial is constant, and the single kernel
+$\pm w/(1+wy)$ has coefficient magnitude one and magnitude at least
+$w/(1+w)$ when $0\le y\le1$. At every positive root removal the sign
+argument is the same as in Lemma~\ref{th:sep}; for normalized gaps
+at least $d\in(0,1]$ it contributes a magnitude factor at least
+$d/(1+w)$ on $J$. Induction gives a kernel with coefficients bounded
+by $B(Z)$ and magnitude at least $A(Z)d^{N-1}$ on the relevant
+intermediate heights, using $d\le1$ if the positive root list is
+shorter than $N-1$. Apply this with $d=qM$. On $J$ the loaded
+response gap is at least $u\|p\|_c/H_0$, and the integral weight
+and length are at least $2^{a-1}$ and $u$. The resulting lower bound
+is $2^{a-1}u^2 A(Z)q^{N-1}M^{N-1}\|p\|_c/H_0$, whereas its
+upper bound is $N B(Z) C_a E$. With $D\le v\|p\|_c$ this gives
+\eqref{eq:explicitC}. The case $M=0$ is immediate.
+
+\end{proof}
+
+
+\section{How a final reading can disappear}
+
+\begin{proposition}[An explicit extrapolation bound]\label{th:extra}
+Suppose all sites are at least $\delta>0$ and both total masses are at most
+$M$. If the readings agree on a finite set $S$ of positive increments,
+then for every $z>0$ outside $S$,
+\begin{equation}\label{eq:collapse}
+ \boxed{\quad |F_\mu(z)-F_\nu(z)|\le
+ z\prod_{v\in S}|z-v|\;\delta^a\left(\frac{M}{\delta}\right)^{|S|+1} .\quad}
+\end{equation}
+There is no restriction on the number or separation of sites.
+\end{proposition}
+\begin{proof}
+Set $N=|S|+1$. Choose a combination of logarithms on $S\cup\{z\}$
+with derivative
+\[
+ H'(y)=\frac{z\prod_{v\in S}(z-v)\,(-y)^{N-1}}
+ {(1+zy)\prod_{v\in S}(1+vy)} .
+\]
+The coefficient of $\log(1+zy)$ is one, by evaluation after clearing
+$1+zy$ at $-1/z$. Since $U(t),V(t)\in[0,M/(t+\delta)]$, the mean value
+theorem gives
+\[
+ |H(U(t))-H(V(t))|\le z\prod_{v\in S}|z-v|
+ \left(\frac M\delta\right)^N
+ \left(\frac{\delta}{t+\delta}\right)^N .
+\]
+The last factor is bounded by $\delta/(t+\delta)\le\log(1+\delta/t)$.
+Integrate using \eqref{eq:triple} and the scalar identity with $x=\delta$.
+Only the coefficient at $z$ survives.
+\end{proof}
+
+\begin{proof}[Optimality in Theorem~\ref{th:inverse}]
+Fix the $N+k$ distinct positive sites, choose $z\in Z$ and put
+$S=Z\setminus\{z\}$. Apply Theorem~\ref{th:lower} with combined
+mass $\varepsilon\in(0,1]$. Then $\varepsilon/2\le M\le\varepsilon$.
+Proposition~\ref{th:extra} gives $E\le K\varepsilon^N$ with $K$ fixed.
+
+For disjoint measures on these fixed sites the signed weight vector has
+$\ell^1$ norm $\varepsilon$. On the unit sphere of that norm, the
+supremum norm of $\sum v_i/(t+x_i)$ on $[1,2]$ has a positive minimum.
+Indeed the map is continuous, and vanishing on the interval forces the
+numerator polynomial to vanish identically and every residue to be zero.
+Thus $D\ge u\varepsilon$ for a constant $u>0$. In particular
+\[
+ u\varepsilon\le D\le\varepsilon,\qquad
+ (u\varepsilon)^N/C\le E\le K\varepsilon^N .
+\]
+If $N\beta>1$, then $C'K^\beta\varepsilon^{N\beta}<u\varepsilon$
+for sufficiently small $\varepsilon$, whatever $C'>0$ is chosen.
+This excludes $D\le C'E^\beta$. The same family shows why the
+factor $M^{1-N}$ in the linear bound is necessary: for any real $\gamma<N-1$, the same construction makes $M^\gamma D/E$ unbounded as $\varepsilon\downarrow0$, since $M\in[\varepsilon/2,\varepsilon]$. The maximizing
+spectral parameter may vary with $\varepsilon$. For $k\ge1$ both
+masses are equal but shrink together, whereas a fixed positive norm
+keeps the estimate Lipschitz.
+\end{proof}
+
+\paragraph{A zero frequency changes extrapolation.}
+Let $a=1/2$, $h=0$, $0<s\le1/2$ and
+$\mu=(s^2+2s)\delta_1$, $\nu=s^2\delta_0$. Direct evaluation gives
+$F_\mu(1)=F_\nu(1)=s$ but
+\[
+ F_\mu(2)-F_\nu(2)=\sqrt{1+4s+2s^2}-1-\sqrt{2}\,s\ \ge\ s/6.
+\]
+Indeed the first square root is at least $1+5s/3$ and $\sqrt{2}\le3/2$.
+No uniform quadratic conclusion in the combined mass holds here.
+The inverse estimate itself allows zero modes.
+
+\section{What is classical and what is being proposed}
+
+
+The two-site rule comes from the archimedean part of
+\cite[Theorem A.1]{adelic}. The planar geometric functional in
+\cite{atg} gives rank for a two-site matrix at unit distance.
+The scale and scalar conventions matter. The comparison in \cite{sim}
+concerns a common geometric functional and laws at the finite places.
+We need neither a comparison inequality nor an assertion about simultaneous
+approximations. Feng \cite[Proposition 19.1]{feng} studies the derivatives
+and tangent gap for a weighted shared label. The present question concerns
+a perturbation that changes singular directions. The relation to earlier
+work of the author on wire costs \cite{potts} and marked spectra
+\cite{elliptic} is motivational.
+
+There is a substantial history of computing energies from determinants.
+Mahanty, Maradudin and Weiss \cite[Section 3(iv), equations (3.23)--(3.24)]{mmw}
+treat a change of spring stiffness in a linear lattice. Their sequel
+\cite{mmw2} develops the defect calculation in higher dimensions. Farrugia
+\cite{farrugia} expresses graph-energy changes under perturbations through
+resolvents. Arizmendi and Guerrero \cite[Theorems 1 and 3]{ag} give
+fractional Coulson and Coulson--Jacobs formulas for bipartite graphs.
+We claim no priority for the forward determinant integral in
+\eqref{eq:triple}, the rank-one determinant identity or the Schatten
+power formula.
+
+
+Simon \cite{simon} relates spectral averaging to the Krein spectral shift.
+Gérard and Pushnitski \cite[Theorem 1.3]{gp} use a spectral shift function
+to recover a positive Hankel operator in their class. Dobosevych and Hryniv
+\cite[Theorem 4.1]{dh} solve a prescribed-spectrum problem for a given
+unperturbed operator. Here each observation integrates spectral information
+at one coupling. The original operator can also vary between candidates.
+
+There is a classical way to see the qualitative sign argument.
+For $y>0$ let $T_\mu(y)$ be the length of the interval where $U(t)>y$.
+Writing $\log(1+zU)=\int_0^U z/(1+zy)\dd y$ and using Tonelli gives
+\[
+ \frac{F_\mu(z)}{z}=\frac{1}{aC_a}
+ \int_0^\infty\frac{T_\mu(y)^a}{1+zy}\dd y.
+\]
+A nonzero response is strictly decreasing. Intersections of its inverse
+profile with another nonzero profile at positive heights correspond to
+intersections of the original curves. Zero tails introduce no sign changes.
+Thus a Cauchy transform of the signed profile difference controls the
+coincidences. This is the setting of variation diminishing transforms
+and generalized rules of signs \cite{bjm,tok}. The integral is absolutely
+convergent for each $z>0$ by \eqref{eq:triple}. The factor $(1+y)^{-1}$
+can be absorbed into the density to make the underlying measures finite.
+
+Classical generalized Stieltjes inversion \cite{kp,schwarz} has access
+to a function. Direct atomic Stieltjes data are linear measurements,
+as in de Castro and Gamboa \cite[Section 3.3.3]{cg}.
+Braess and Hackbusch \cite[Remark 3.2]{bh} discuss $2n$-point
+interpolation in rational and exponential families, including the absence
+of further zeros under support hypotheses. Here an atomic input generally
+has a continuous inverse profile. The initial reading map is nonlinear in
+the masses. Wu and Yang \cite[Proposition 1]{wy} control Wasserstein
+distance by moment error for atomic probabilities. The error in
+\eqref{eq:main} concerns the resolvent and permits vanishing masses.
+Batenkov, Goldman and Yomdin \cite{bgy} analyze the conditioning of
+Fourier measurements of near-colliding point sources. In contrast,
+the loss of exponent here persists on fixed, distinct positive sites
+when the total mass vanishes; at fixed positive mass the resolvent
+estimate is Lipschitz even without site separation.
+
+\paragraph{Assessment.}
+The bare dimension count follows from invariance of domain on strictly
+ordered positive locations and positive weights, with one weight eliminated
+at fixed positive mass. A continuous injective map from such an open
+parameter set to fewer scalars would remain injective after padding the
+output by zeros, contradicting openness in the original dimension. The existence of a disjoint pair alone has a short
+topological proof. The proposed contribution is the exact arrangement of
+coincidences and weights, together with the uniform estimate
+\eqref{eq:main} and the matching fixed-site small-mass examples.
+A targeted search cannot establish priority.
+
+\section{Verification and scope}
+The Lean 4.34.1 source uses Mathlib and a local compatibility build of
+\texttt{FixedPointTheorems} for Brouwer's theorem. The main results are
+\texttt{matrix\_full\_probe}, \texttt{prescribed}, \texttt{stability\_chain},
+\texttt{collapse\_active}, \texttt{no\_better\_exponent},
+in the \texttt{Probe} namespace. The general-cardinality strengthening
+uses \texttt{sharp\_family\_any} and\
+\texttt{no\_better\_exponent\_any}. The finite-dimensional constants are
+chosen before the two index types. The final fresh source replay compiled 51 roots (46 local and five external), passed 225 statement and axiom queries and all 51 native checks, and replayed 53,857 declarations in an initially empty kernel with zero skips; 813 module/declaration ownership pairs and two isolated duplicate-name replays were checked. The explicit window and separator recurrence are checked by \texttt{explicit\_free\_window} and \texttt{quant\_separator\_explicit}; the exact bound \eqref{eq:explicitC} is checked by \texttt{stability\_chain\_explicit} and \texttt{matrix\_stability\_chain\_explicit}.
+The inequalities are checked pointwise
+throughout the window, with one uniform constant. The source proves the core estimates in spectral coordinates.
+The unified matrix statements \texttt{matrix\_full\_probe} and
+\texttt{matrix\_stability\_chain} connect these to the actual
+matrix pencil and resolvent, including the zero-mass case.
+\texttt{diagonal\_energy\_reading} realizes the prescribed measures
+as matrix-vector readings. \texttt{mass\_power\_necessary} proves
+the failure of each smaller mass exponent. The alternative Borsuk--Ulam
+proof is explanatory; Lean uses the Brouwer continuation proof. The price interpretation
+uses the scalar and direct-sum rules of \cite{adelic}. No global comparison
+theorem, quantization of the oscillator, or claim of historical priority
+is part of the formal proof.
+
+\paragraph{Authorship and assistance.}
+Ali Reza Motavalli initiated the research programme, proposed arithmetic
+tensor geometry as a source of identities and set the verification
+requirements. He reports independent review of selected literature for methodological understanding and novelty comparison. OpenAI Codex and collaborating AI agents proposed the
+particular inverse problem, derived the arguments, searched for
+predecessors, wrote and checked the formal proofs, and drafted this text.
+Google Gemini (Neon High, interface label) performed an additional
+AI-assisted adversarial review of the three principal proofs, the literature and the manuscript-to-Lean correspondence; it
+suggested clarifications, removal of a parity restriction and an explicit algebraic window and stability bound. Ali Reza Motavalli reviewed the interpretation, ATG connection and structure of the prior private draft.
+The changes were independently checked and machine-checked where
+mathematical. Independent human peer review has not occurred; historical priority is not established.
+
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\raggedright
+\bibitem{ag} O. Arizmendi and J. Guerrero.
+On the $p$-Schatten energy of bipartite graphs. \arx{2205.14527} (2022).
+\bibitem{bgy} D. Batenkov, G. Goldman and Y. Yomdin.
+Super-resolution of near-colliding point sources.
+\emph{Information and Inference} 10 (2021), 515--572.
+\arx{1904.09186}.
+\bibitem{bjm} L. D. Brown, I. M. Johnstone and K. B. MacGibbon.
+Variation diminishing transformations. A direct approach to total positivity
+and its statistical applications. \emph{J. Amer. Statist. Assoc.} 76 (1981),
+824--832. \href{https://doi.org/10.1080/01621459.1981.10477730}{DOI}.
+\bibitem{cg} Y. de Castro and F. Gamboa.
+Exact reconstruction using Beurling minimal extrapolation.
+\arx{1103.4951}.
+\bibitem{dh} O. Dobosevych and R. Hryniv.
+Direct and inverse spectral problems for rank-one perturbations of
+self-adjoint operators. \arx{2007.08841}. \href{https://doi.org/10.1007/s00020-021-02630-y}{DOI}.
+\bibitem{farrugia} A. Farrugia.
+\href{https://match.pmf.kg.ac.rs/electronic_versions/Match77/n3/match77n3_575-588.pdf}{Coulson-type integral formulae for the energy changes of graph perturbations}.
+\emph{MATCH Commun. Math. Comput. Chem.} 77 (2017), 575--588.
+\bibitem{feng} P. Feng.
+Arithmetic tensor geometry and the cost of sharing information.
+\arx{2612.21913} (2026).
+\bibitem{gp} P. Gérard and A. Pushnitski.
+An inverse problem for self-adjoint positive Hankel operators.
+\arx{1401.2042}.
+\bibitem{mmw} J. Mahanty, A. A. Maradudin and G. H. Weiss.
+Vibrational thermodynamic properties of lattices with defects, I.
+The linear lattice. \emph{Prog. Theor. Phys.} 20 (1958), 369--394.
+\href{https://doi.org/10.1143/PTP.20.369}{DOI}.
+\bibitem{potts} A. R. Motavalli. Three phase transitions, one cubic.
+\href{https://doi.org/10.5281/zenodo.25511557}{Zenodo preprint} (2026).
+\bibitem{elliptic} A. R. Motavalli.
+Elliptic three-cut spectra and a marked Weyl symmetry.
+\href{https://doi.org/10.5281/zenodo.25523138}{Zenodo preprint} (2026).
+\bibitem{adelic} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026}{Adelic comparison for tensors and Hodge filtrations}.
+OpenAI Math Release, 11 December 2026 edition.
+\bibitem{atg} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}.
+OpenAI Math Release, 11 December 2026 edition.
+\bibitem{sim} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{Simultaneous adelic comparison and arithmetic tensor geometry}.
+OpenAI Math Release, 14 December 2026 edition.
+\bibitem{bb} E. G. Bajmóczy and I. Bárány.
+\href{https://www.renyi.hu/~barany/cikkek/2.pdf}{On a common generalization of Borsuk's and Radon's theorem}.
+\emph{Acta Math. Acad. Sci. Hungar.} 34 (1979), 347--350.
+\bibitem{bh} D. Braess and W. Hackbusch.
+On the approximation of Stieltjes functions by exponential sums and rational functions
+with applications to partial differential equations.
+\emph{Numer. Math.} 158 (2026), 455--490.
+\href{https://doi.org/10.1007/s00211-025-01523-1}{DOI}.
+\bibitem{kp} D. Karp and E. Prilepkina.
+Generalized Stieltjes transforms. Basic aspects. \arx{1111.4271}.
+\bibitem{mmw2} J. Mahanty, A. A. Maradudin and G. H. Weiss.
+Vibrational thermodynamic properties of lattices with defects, II.
+\emph{Prog. Theor. Phys.} 24 (1960), 648--660.
+\href{https://doi.org/10.1143/PTP.24.648}{DOI}.
+\bibitem{schwarz} J. H. Schwarz.
+The generalized Stieltjes transform and its inverse. \arx{math-ph/0405050}.
+\bibitem{simon} B. Simon.
+Spectral averaging and the Krein spectral shift.
+\emph{Proc. Amer. Math. Soc.} (1998).
+\href{https://doi.org/10.1090/S0002-9939-98-04261-0}{DOI}.
+\bibitem{tok} D. Tokarev. A generalisation of Descartes' rule of signs.
+\emph{J. Aust. Math. Soc.} 91 (2011), 415--420.
+\href{https://doi.org/10.1017/S144678871100156X}{DOI}.
+\bibitem{wy} Y. Wu and P. Yang.
+Optimal estimation of Gaussian mixtures via denoised method of moments.
+\arx{1807.07237}.
+\end{thebibliography}
+\end{document}

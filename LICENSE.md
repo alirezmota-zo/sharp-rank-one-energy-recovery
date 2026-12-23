@@ -1,0 +1,2 @@
+# Proposed license of original research material
+The original controlled manuscript, source proof code, tests and reports are proposed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/legalcode), attributed to Ali Reza Motavalli, Sharp recovery from rank-one energy shifts, v1.0.0, 2026. Third-party FixedPointTheorems sources remain MIT (external/LICENSE-MIT); retain original copyright and compatibility change notice. No rights not held are granted; specific author approval required before public release.
