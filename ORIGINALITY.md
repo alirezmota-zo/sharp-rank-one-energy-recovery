@@ -1,0 +1,15 @@
+# Literature and originality scope (v2.0.0)
+
+The targeted literature review is described in manuscript section 8 and the citations there. The original review inspected rank-one spectral shift reconstruction, Stieltjes inversion, finite fractional energy/trace probes, generalized Chebyshev systems, moment inversion, separated-source stability, and vanishing-mass effects. The current paper includes nonlinear mixed-reading and moment-noise results, and explicitly credits prior moment-comparison methods rather than claiming them as new.
+
+Closest sources and distinctions:
+
+- Dobosevych and Hryniv (2021), [Direct and inverse spectral problems for rank-one perturbations](https://doi.org/10.1007/s00020-021-02630-y): full perturbed spectrum, not the finite integrated scalar readings here.
+- de Castro and Gamboa (2012), [Exact reconstruction using Beurling minimal extrapolation](https://arxiv.org/abs/1103.4951): linear generalized-moment and Stieltjes measurements, rather than the nonlinear log-Mellin measurement map.
+- Ou (2014), [On reconstruction of dynamic permeability and tortuosity from data at distinct frequencies](https://doi.org/10.1088/0266-5611/30/9/095002): rational reconstruction using multipoint Padé approximation for Stieltjes functions.
+- Wu and Yang (2020), [Optimal estimation of Gaussian mixtures via denoised method of moments](https://arxiv.org/abs/1807.07237): the paper explicitly credits their Proposition 10/Equation (49) step-polynomial moment estimate and Proposition 4 separated-group precedent.
+- Batenkov, Goldman and Yomdin (2021), [Super-resolution of near-colliding point sources](https://arxiv.org/abs/1904.09186): clustered Fourier point-source observations, distinct from the mixed nonlinear spectral measurements.
+- Rigollet and Weed (2019), [Uncoupled isotonic regression via minimum Wasserstein deconvolution](https://arxiv.org/abs/1806.10648): all-order Wasserstein moment comparison; the present transport contribution is the nonlinear mixed-reading/moment-noise phase transition and separate-channel sharpness witnesses.
+- Donoho and Liu (1991), Geometrizing rates of convergence, II: classical two-point modulus approach used in the statistical section. Krawczyk (1969), Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken: classical interval-Newton technique, credited rather than presented as new.
+
+The claimed distinction is the separate sharp reading and moment noise effects for the specified nonlinear rank-one spectral map, including mass dependence and downstream consequences in the stated admissible classes. No equivalent split-noise theorem was found in the inspected work. This negative targeted search may miss differently worded, unindexed, paywalled, other-language or concurrent research. It does not establish historical priority. The paper is explicitly unrefereed; AI critique is not independent human peer review. Machine checks establish only the exact formal mathematical statements under their stated assumptions, not originality.

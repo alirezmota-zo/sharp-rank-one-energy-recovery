@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this preprint, please cite the versioned release."
+title: "Sharp recovery from noisy rank-one energy shifts and moments"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+version: 2.0.0
+date-released: 2026-12-24
+repository-code: "https://github.com/alirezmota-zo/sharp-rank-one-energy-recovery"
+url: "https://github.com/alirezmota-zo/sharp-rank-one-energy-recovery/releases/tag/v2.0.0"
+license: CC-BY-4.0
+keywords:
+  - rank-one perturbation
+  - spectral recovery
+  - moment noise
+  - inverse problems
+  - resolvent
+  - Wasserstein stability
+  - minimax rates
+preferred-citation:
+  type: unpublished
+  title: "Sharp recovery from noisy rank-one energy shifts and moments"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+  year: 2026
+  version: 2.0.0
+  url: "https://github.com/alirezmota-zo/sharp-rank-one-energy-recovery/releases/tag/v2.0.0"
+  notes: "Unrefereed preprint, 24 December 2026."
