@@ -39,7 +39,7 @@ and retains common crossing-height factors in the signed integral test.
 Their cancellation prevents moment noise from inheriting the nonlinear
 reading exponent. This strengthens the exact-moment stability theorem
 in \cite{prior}. The principal weighted and uniform estimates and sharpness
-construction are machine-checked in spectral coordinates. We derive sharp bounded-Lipschitz and all-order Wasserstein recovery rates, including a mass-dependent phase transition and separated-group adaptation. We also obtain statistical minimax rates in a specified Gaussian coordinate experiment, an interior inverse theorem, and an exact rational three-atom certificate.
+construction are machine-checked in spectral coordinates. We derive sharp bounded-Lipschitz and all-order Wasserstein recovery rates, including a mass-dependent phase transition and separated-group adaptation. We also obtain statistical minimax rates in a specified Gaussian coordinate experiment, an interior inverse theorem, and exact rational two- and three-atom certificates. The statistical upper rates also hold uniformly under centered sub-Gaussian coordinates, without requiring independence.
 \end{abstract}
 \noindent\textbf{Keywords.} Inverse spectral problem, rank-one perturbation,
 moment noise, sharp stability, resolvent.\\
@@ -344,13 +344,79 @@ implementation certified a resolvent error less than $1/100$ simultaneously
 for every feasible two-site measure in the first synthetic example:
 106,147 processed boxes, 52,997 pruned, 77 settled, no pending boxes.
 The exact rational upper bound is rounded upward to $1/100$ for reporting.
+The exact mathematical certificate for this example can in fact be
+proved without replaying the branching algorithm. Write arbitrary feasible
+sites and masses as $x,y,w,v$, put
+$m=w+v$, $f=wx+vy$, $u=\sqrt{x}+\sqrt y$ and $A=\sqrt{xy}$, and
+write $r=F(1)$, $s=F(2)$ for the actual half-energy readings.
+For $z\ge0$ the exact two-site formula is
+\[
+ F(z)=\sqrt{x+y+zm+2\sqrt{xy+z(wy+vx)}}-u .
+\]
+It holds also at zero weights, zero sites and repeated sites. If
+$b=ur+(r^2-m)/2$ and $c=us+(s^2-2m)/2$, squaring the trace identities first
+gives $u^2=x+y+2A$, then
+\[
+ mu^2-f-b^2=2A(m+b),\quad
+ 2mu^2-2f-c^2=2A(2m+c).
+\]
+Eliminating $A$ by cross multiplication gives the cubic
+\[
+ P(u)=(mu^2-f-b^2)(2m+c)
+ -(2mu^2-2f-c^2)(m+b)=0 .
+\]
+The exact original reading centers are
+$139397241875687452017/295147905179352825856$ and
+$1888546805102335337765/2361183241434822606848$.
+Both are within $10^{-6}$ of the exact synthetic source readings
+by the original rational radical enclosures. The rational center
+approximations $r_0=0.4722962265$, $s_0=0.7998306832$, with
+$m_0=7/8$, $f_0=17/32$, differ from any feasible
+$(r,s,m,f)$ by at most $101/10^8$ in each component.
+Here every terminating decimal denotes an exact rational. With
+$q=u-1.4354143467$, the coefficient-wise bound
+\[
+\begin{split}
+ K(u)&=-0.00293811(u-0.649046)(u+3.356588)q,\\
+ |P(u)-K(u)|&\le
+ 0.00001421+0.00003211|q|+0.00001926|q|^2
+ +0.00000346|q|^3
+\end{split}
+\]
+follows by expanding the polynomial in the four data deviations and
+bounding each of its 109 terms by exact rational arithmetic.
+The initial bounds $0.77\le u\le3$ follow from $x,y\in[0,2]$,
+nonnegative masses and the moment bands. Combining the cubic bound with
+$P(u)=0$ gives successively $|q|\le0.13$, $|q|\le0.003$ and
+$|q|\le0.0014$. Substitution into the first elimination equation by
+rational interval arithmetic proves
+$|x+y-9/8|\le0.008$ and $|xy-7/32|\le0.002$.
+The rational fitted candidate of the original unperturbed run is exactly
+$(1/4,7/8;3/8,1/2)$. Its resolvent $R_0$ satisfies
+$0\le R_0(t)\le7/8$ and $0\le 7/8-tR_0(t)\le7/8$
+for $1\le t\le2$. For $S=x+y$ and $P_0=xy$, the resolvent difference is
+\[
+\frac{(m-7/8)(t+S)-(f-17/32)
+ +(7/8-tR_0(t))(S-9/8)-R_0(t)(P_0-7/32)}
+ {t^2+St+P_0}.
+\]
+The denominator is at least one. The preceding bounds give an absolute
+error at most $9/1000$, strictly better than the $1/100$ branching
+certificate. This holds for every feasible pair of nonnegative atoms,
+with no site-separation assumption or additional total-mass bound.
+The complete algebraic proof, including the exact physical reading
+formula, cubic coefficient bounds, three-stage root isolation,
+rational interval transfer, center feasibility and global resolvent
+inequality, is kernel-checked.
+
 The universal theorem certificate and the interval implementation serve
 different purposes; the latter demonstrates a modest but nonvacuous
 finite instance. These synthetic experiments are not empirical physical
 data. The specific interval program uses reproducible exact arithmetic.
 Its reading monotonicity, ordered mass monotonicity and atom-pair error
 bound have been formalized in Lean; the complete branching execution is
-not a Lean theorem. No polynomial-time complexity or
+not a Lean theorem. The independent algebraic certificate above proves
+its mathematical enclosure conclusion with the stronger constant $9/1000$. No polynomial-time complexity or
 general practical conditioning claim is made.
 
 \input{CertificateSection}
@@ -427,7 +493,7 @@ Statistical experiment & \raggedright
 \texttt{stats\_observation\_law} and the indexed risk declarations:
 independent real Gaussian coordinate law, measurable countable
 selector, integrable noise proxy and actual Gaussian two-point
-overlap. Lower bounds quantify over measurable finite-labelled atomic
+overlap. The declaration \texttt{actual\_subgaussian\_spectral\_expected\_upper} proves uniform upper risks for normalized unit sub-Gaussian coordinates, including dependent coordinates. Lower bounds quantify over measurable finite-labelled atomic
 estimators; the explicit grouped, collision, vanishing-mass and
 singleton witnesses are checked in their respective regimes. \tabularnewline[3pt]
 Global enclosure & \raggedright
@@ -437,19 +503,26 @@ identifiability, and equality of the recovered spectral measure.
 discharge the actual derivative, norm, residual, injectivity and
 self-map hypotheses for the specified rational example, including
 every componentwise $10^{-12}$ observation perturbation and uniqueness
-inside the ball; exact true support cardinality and physical constraints. \tabularnewline
+inside the ball; exact true support cardinality and physical constraints.
+The independently checked \texttt{twoSite\_exact\_global\_resolvent\_certificate}
+proves the original two-site band enclosure with constant $9/1000$;
+\texttt{twoSite\_center\_sound} proves feasibility of its exact data centers. \tabularnewline
 \hline
 \end{tabular}
 \end{center}
 The normalization $c_a=\pi/(a\sin(\pi a))$ is also
 formalized in \texttt{exact\_mellin\_normalization}, using improper
 integration by parts, the beta-integral substitution and Euler reflection.
-The sub-Gaussian extension is not a separate kernel-checked statement. The two-site interval-branching execution is also not formalized; its cited auxiliary estimates are. The Lean checks concern the specified
+The source archive records 347 strict-compiled and native-replayed modules,
+including the nine additive modules for the sub-Gaussian upper theorem
+and independent exact two-site certificate. The legacy interval-branching
+execution is not itself kernel-replayed; the stronger two-site enclosure
+is now independently proven in Lean. The Lean checks concern the specified
 mathematical model, not experimental calibration, numerical speed,
 historical novelty, or independent human peer review.
 
 \paragraph{Contributions and AI use.}
-Ali Reza Motavalli directed the research scope, including the general $N,k$ setting and the separate moment-noise exponent. OpenAI ChatGPT contributed to mathematical development, formalization, computations, literature review and drafting; Google Gemini contributed mathematical reasoning and critique.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies, including the general $N,k$ setting and the separate moment-noise exponent. OpenAI ChatGPT assisted with mathematical development, formalization, computation, literature review and drafting; Google Gemini assisted with mathematical critique and refinement.
 
 \begin{thebibliography}{9}
 \small\raggedright

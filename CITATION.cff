@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this preprint, please cite the versioned release."
+message: "If you use this preprint, please cite the exact commit or historical release."
 title: "Sharp recovery from noisy rank-one energy shifts and moments"
 authors:
   - family-names: Motavalli
     given-names: Ali Reza
-version: 2.0.0
+    orcid: "https://orcid.org/0009-0002-7640-125X"
 date-released: 2026-12-24
 repository-code: "https://github.com/alirezmota-zo/sharp-rank-one-energy-recovery"
-url: "https://github.com/alirezmota-zo/sharp-rank-one-energy-recovery/releases/tag/v2.0.0"
+url: "https://github.com/alirezmota-zo/sharp-rank-one-energy-recovery"
 license: CC-BY-4.0
 keywords:
   - rank-one perturbation
@@ -23,7 +23,7 @@ preferred-citation:
   authors:
     - family-names: Motavalli
       given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
   year: 2026
-  version: 2.0.0
-  url: "https://github.com/alirezmota-zo/sharp-rank-one-energy-recovery/releases/tag/v2.0.0"
+  url: "https://github.com/alirezmota-zo/sharp-rank-one-energy-recovery"
   notes: "Unrefereed preprint, 24 December 2026."
