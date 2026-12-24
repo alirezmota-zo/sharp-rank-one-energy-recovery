@@ -1,0 +1,159 @@
+% Private analytic draft: not yet a released manuscript or fully machine checked.
+\section{Sharp recovery in transport distance}
+The resolvent discrepancy is particularly convenient for analysing the nonlinear
+measurement map. We now quantify the loss in translating it to a distance on
+the underlying spectral measures, including arbitrarily close sites and small
+masses. Fix $s=N+k\ge2$, $d=s-1$, and assume $N,k\ge1$.
+Write $B(\mu,\nu)=\sup\{ |\int f\,\dd(\mu-\nu)|:\|f\|_\infty\le1,
+\operatorname{Lip}(f)\le1\}$. For equal mass $M$, define the unnormalized
+$W_p=(\inf_\pi\int|x-y|^p\dd\pi)^{1/p}$, for $1\le p<\infty$;
+$W_p(0,0)=0$. On positive equal masses this is $M^{1/p}$ times the probability-normalized distance.
+\begin{theorem}[Transport stability and the mass phase transition]\label{th:transport}
+Under the assumptions of Theorem~\ref{main}, the following estimates hold
+with constants depending only on the fixed problem parameters and, for $W_p$, on $p$:
+\[
+ B^d\le C M^{d-1} D\le C'(M^{k-1}E+M^{d-1}\epsilon).
+\]
+If the masses agree, put $q=\max(d,p)$ and $q_E=\max(d,pN)$. For $M>0$,
+\begin{align*}
+ W_p^q&\le C M^{q/p-1}D\\
+ &\le C'(M^{q/p-N}E+M^{q/p-1}\epsilon),\\
+ W_p&\le C_E E^{1/q_E}+C_\epsilon\epsilon^{1/q}.
+\end{align*}
+At a fixed mass bounded away from zero, both exponents in the last line
+can be replaced by $1/q$. The estimates are zero at $M=0$. The assertions are
+sharp in the class defined by the active support bound (for the equal-mass
+moment-noise slice assume $k\ge2$ and $L>0$).
+\end{theorem}
+\begin{proof}
+Write $\sigma=\mu-\nu=\sum_{i=1}^m w_i\delta_{x_i}$ with distinct ordered
+active sites, $m\le s$. If $m=0$ there is nothing to prove. Let
+$P(t)=\prod_i(t+x_i)$ and $u(t)=P(t)(R_\mu(t)-R_\nu(t))$, a polynomial of degree
+at most $m-1$. Choose $s$ fixed distinct points of $[1,2]$ and use the first $m$; there $|u|\le (2+L)^mD$;
+fixed-node Lagrange interpolation bounds every coefficient by $C_{s,L}D$.
+The formal power series identity
+\[
+ \sum_{j\ge0}(-1)^j\!\left(\int x^j\dd\sigma\right)v^j
+ =\frac{v^{m-1}u(1/v)}{\prod_{i=1}^m(1+x_i v)}
+\]
+then bounds all moment differences of orders $0$ through $d$ by $C_{s,L}D$:
+the coefficient of order $j$ in the reciprocal denominator is bounded in
+absolute value by $\binom{m+j-1}{j}L^j$. This argument requires no node separation.
+
+First suppose the masses agree. For $m\le1$ the difference vanishes.
+Otherwise, for each $i<m$ write $g_i=x_{i+1}-x_i>0$ and
+$G_i=\sum_{j\le i}w_j$. Interpolate the function that is $1$ at the first $i$
+nodes and $0$ at the remaining nodes. In its Newton expansion, a divided
+difference of order $j\ge1$ on consecutive nodes is zero when the values are
+constant; otherwise its outer denominator is at least $g_i$. The order-one
+bound is $1/g_i$, and induction gives $2^{j-1}g_i^{-j}$. The constant Newton term integrates to zero since the masses agree. Since the $j$th Newton
+basis polynomial has coefficient $\ell^1$ norm at most $(1+L)^j$, the
+moment estimates and $g_i\le L$ yield
+\[
+ |G_i|g_i^d\le C_{s,L}D.
+\]
+For transport, couple the common part on the diagonal and the remaining positive
+and negative parts by the increasing quantile coupling. Across gap $i$ the
+crossing mass is exactly $|G_i|$: the two cumulative distribution values are
+endpoints of the interval of quantile labels whose paths cross that gap.
+Each path length is the sum of its crossed gaps. Convexity of $t\mapsto t^q$
+gives its $q$th power at most $(m-1)^{q-1}$ times the sum of crossed gap powers.
+Integrating and using $q\ge d$ yields a coupling of cost
+$\int |x-y|^q\dd\pi\le (m-1)^{q-1}\sum_i|G_i|g_i^q\le C D$.
+H\"older's inequality on this same coupling gives
+$W_p^q\le M^{q/p-1}CD$. Applying the split resolvent stability estimate proves
+the weighted assertion.
+
+If $q/p\ge N$, both mass exponents in the weighted estimate are nonnegative.
+Otherwise $q<pN$ and the moment-dominated branch gives $W_p^q\le C\epsilon$.
+In the reading-dominated branch use $W_p^p\le ML^p$ and multiply
+$W_p^q\le C M^{q/p-N} E$ by $W_p^{pN-q}$, obtaining
+$W_p^{pN}\le CL^{pN-q}E$. This proves the split phase transition.
+
+For unequal masses set $\Delta=|\int\dd\sigma|\le\min(M,C D)$.
+Augment the lighter measure at any active site by mass $\Delta$; this leaves
+the active-site bound unchanged, and the balanced discrepancy is at most
+$D+\Delta$. The triangle inequality for the bounded-Lipschitz norm now gives
+$B\le W_1^{\rm bal}+\Delta$. Since $\Delta^d\le M^{d-1}CD$, the $p=1$
+estimate just proved and $(a+b)^d\le 2^{d-1}(a^d+b^d)$ give the assertion.
+\end{proof}
+
+% Sharpness proofs to be added with the separate fixed-mass and vanishing-mass
+% families, including strict individual support class caveats and verified
+% predecessor references. Do not claim all-p moment comparison itself is new.
+
+\paragraph{Optimality.} Assume $L>0$. There are two mechanisms. First choose
+$x_j=x_0+j\delta$ ($0\le j\le d$) with $0<x_0<L$ and $\delta$ small. For
+reading errors alone, take the two Jordan parts of the signed weights
+$2^{-d}(-1)^j\binom dj$. Their combined mass is one and the first $d$
+moments (orders $0,\ldots,d-1$) agree. Partial fractions give
+\[
+ |R_\mu(t)-R_\nu(t)|=2^{-d}d!\delta^d\prod_{j=0}^d(t+x_j)^{-1}.
+\]
+The preload and logarithm in the integral reading formula have Lipschitz
+constants at most $1$ and $z$, respectively. Integration gives $E=O(\delta^d)$;
+the majorant $t^{a-1}(t+x_0)^{-(d+1)}$ is integrable. Alternating supports
+are at least $\delta$ apart, giving $W_p\ge 2^{-1/p}\delta$ and
+$B\ge\delta/2$ by testing the piecewise-linear alternating values
+$\pm\delta/2$ (extend constantly outside the grid). Thus no larger reading
+exponent than $1/d$ is possible even at fixed mass.
+
+For moment errors alone take the prescribed-coincidence theorem of the
+predecessor with all $N$ readings and the first $k-1$ moments exactly equal,
+combined mass one, and these same $s$ sites. Every site is used, weights
+alternate, and the first differing moment has order $k-1$. Its absolute
+value is $\epsilon$. The numerator $u$ has degree exactly $N$ and leading
+coefficient of magnitude $\epsilon$. It has $N$ positive roots counted
+with multiplicity: if fewer, remove the factor having no positive roots,
+absorb its magnitude into the positive denominator, and apply the
+predecessor's separator to the resulting degree $<N$ numerator, contradicting
+exact equality of all $N$ readings. Consequently
+\[
+ \epsilon x_0^N\le |u(-x_j)|=|w_j|\delta^d j!(d-j)!.
+\]
+Divide by $j!(d-j)!$ and sum to obtain
+$\epsilon\le 2^{-d}d!x_0^{-N}\delta^d$. The same alternating test lower
+bounds $B$, and if $k\ge2$ the masses agree so $W_p$ has the same lower bound.
+
+Second, to see the vanishing-mass obstruction, keep all $s$ sites fixed,
+positive and separated by at least $\Delta_0>0$, and prescribe combined mass
+$\tau\downarrow0$. Equality of $N-1$ chosen readings and all $k$ moments
+is possible by the predecessor theorem; its small-mass extrapolation bound
+then gives $E=O(\tau^N)$. On the moment-only slice choose all $N$ readings
+and the first $k-1$ moments; then $E=0$ and $\epsilon=O(\tau)$.
+Alternation implies $B\ge c\tau$ and for equal masses $W_p\ge c\tau^{1/p}$.
+These witnesses establish the separate optimal mass powers in the weighted
+bounds and the uniform-in-mass exponents (the clustering witnesses cover
+the cases dominated by $d$).
+
+For the additional fixed-positive-mass $p>d$ obstruction, add the same
+baseline atom at a fixed positive site off the active sites, of mass $M_0-\tau/2$ for a fixed $M_0>0$, to both measures.
+For the reading slice the scaled alternating binomial weights preserve the
+exact moments and give $E=O(\tau)$. For the moment slice use the odd continuous
+map on the signed-weight $\ell^1$ sphere of radius $\tau$, taking differences
+of the first $k-1$ moments and all $N$ readings after adding the common atom.
+Borsuk--Ulam gives a zero; the predecessor's identifiability result guarantees
+all sites are active and the order-$k-1$ moment differs. Again
+$\epsilon=O(\tau)$. For equal masses, every coupling must move the total
+positive active mass $\tau/2$ across a fixed positive distance, so
+$W_p\ge c\tau^{1/p}$. These baseline witnesses are within the active-support
+bound; they need not meet an individual $n$-atom bound. If $k=1$, the
+moment-only slice of the equal-mass class is empty except for identical
+measures. We distinguish strict individual atom counts in the statistical
+analysis below.
+
+\paragraph{Relation to moment comparison.}
+The step-polynomial gap estimate is already present in the first proof of
+Wu--Yang's Proposition 10 \cite{wy}, Eq.~(49), in the extended arXiv version
+(1807.07237), as is a cluster-refined form in their proof of Proposition 4.
+Those estimates concern ordinary moment discrepancies of probability measures.
+Their three approaches also include sign-preserving polynomials for CDF
+differences. The all-order finite-support transport bound follows from
+this gap estimate and the finite-path convexity argument above; we do not
+claim the polynomial interpolation method as new. Rigollet--Weed's Theorem 4 \cite{rw}
+(arXiv:1806.10648; journal numbering differs) treats all Wasserstein orders
+via all moments and entire moment generating functions, with a logarithmic
+finite-moment corollary for arbitrary bounded distributions. The contribution
+here is the nonlinear mixed reading/moment stability, its distinct optimal
+noise exponents and mass phase transition, and the exact-coincidence witnesses
+for this nonlinear measurement map.

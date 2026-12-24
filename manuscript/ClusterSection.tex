@@ -1,0 +1,67 @@
+% Analytic draft: not independently fully checked or formalized yet.
+\subsection{Adaptive recovery for separated groups}
+Assume now that each measure has at most $n$ atoms and $N+k=2n$. Suppose
+the true measure $\mu$ can be partitioned into $b$ nonempty groups whose
+sites in distinct groups have distance at least $\Delta>0$, each group
+having mass at least $w_*>0$. Put $d_b=2n-2b+1$. There is a constant depending on $n,\Delta,w_*$ and the fixed model such that
+\[
+ B^{d_b}\le C D\le C'(E+\epsilon),\qquad
+ W_p^{\max(p,d_b)}\le C_p D\le C'_p(E+\epsilon)
+\]
+where the second assertion assumes equal masses.
+
+The moment-comparison mechanism and this group-counting exponent have
+a direct precedent in Wu--Yang \cite{wy}, Proposition~4 and the proof of
+Theorem~2 in the extended arXiv version: there the ordinary moment errors
+control $W_1$ of probability measures with separated groups and a positive
+group-mass threshold. Here the moment bounds are obtained from the nonlinear
+mixed reading map, and we also treat arbitrary transport orders and unequal
+masses through $B$.
+
+To prove this, choose a representative atom of each group with weight at
+least $w_*/n$. A tent test of radius $r=\min(1,\Delta/(4n))$ at that atom
+forces a fitted site within $r$ if $B<rw_*/n$. Partition the full union of
+the supports, including common sites, into consecutive components separated
+by gaps at least $H=\min(1,\Delta/(2n))$. Each component has span at most
+$(2n-1)H<\Delta$. Thus the chosen representatives belong to $b$ different
+components, each containing at least one atom from each measure. Counting
+atoms in both measures (even at the same site), each component has at most
+$2n-2(b-1)$ atoms, and hence at most that many active sites.
+
+For a gap $g<H$ between active sites within one component with $c$ active
+sites, any mixed consecutive interpolation block has outer denominator at
+least $g$. Whenever its order exceeds $c-1$, it must extend outside that
+component and its outer denominator is at least $H$. The divided-difference
+recursion and the zero pure-block property yield the following bound,
+as in the refined step-interpolation argument of \cite{wy}, proof of
+Proposition~4
+\[
+ |f[x_a,\ldots,x_{a+j}]|
+ \le (2/g)^{\min(j,c-1)}(2/H)^{\max(0,j-c+1)}.
+\]
+For gaps $g\ge H$ every mixed denominator is at least $g$, whether or not the gaps contain non-active sites.
+Applying the moment comparison argument therefore gives
+$|G_i|g_i^{d_b}\le CD$ for every gap (using $g_i<H$ to raise the local exponent, or the original gap bound for $g_i\ge H$). For $j\ge c-1$ and $g<H$, $g^{d_b-(c-1)}H^{-(j-c+1)}\le H^{d_b-j}$; since $j\le2n-1$, this is bounded by a constant depending on $L$ times $\max(1,H^{-2(b-1)})$. The lower orders and gaps $g\ge H$ satisfy the same estimate.
+The path convexity and coupling argument proves the claimed equal-mass
+transport inequality. For unequal masses the constant Newton term contributes $G_m$ rather
+than zero; its weighted contribution is bounded by
+$|G_m|g_i^{d_b}\le L^{d_b}CD$ from the order-zero moment estimate,
+so the same flux bound holds. Summation by parts gives
+$\int f\,\dd\sigma=G_m f(x_m)+\sum_{i<m}G_i(f(x_i)-f(x_{i+1}))$.
+The total-mass term satisfies $|G_m|\le CD$ by the order-zero moment
+bound. Since $|f|\le1$, $\operatorname{Lip}(f)\le1$ and $|G_i|\le1$,
+raising the finite sum to $d_b$ yields $B^{d_b}\le CD$ from the flux
+estimates and $|G_m|^{d_b}\le CD$. Finally $M\ge w_*$, so the weighted resolvent estimate is linear in the
+sum of the two errors. The small-error regime follows; outside it Theorem~\ref{th:transport} bounds $D$ away from zero, so bounded diameters extend the two adaptive estimates unconditionally.
+
+For comparable reading and moment noise scales, the adaptive exponent is
+optimal at least on the corresponding fixed-mass class when the groups can
+be placed with positive slack above the specified separation and mass
+thresholds. Put $2(n-b+1)$ alternating finite-difference sites in a shrinking
+cluster, and add $b-1$ identical separated atoms to the two measures.
+Each measure has exactly $n$ atoms, positive group masses, and both reading
+and moment differences are $O(\delta^{d_b})$, whereas $B,W_p\ge c\delta$.
+For $p>d_b$ and $n\ge2$, moving mass $\tau$ between two fixed separated sites
+in an admissible model with positive slack gives $W_p\ge c\tau^{1/p}$
+while both data discrepancies are $O(\tau)$. The case $n=1$ and unequal
+or known mass is treated separately. The next section proves channelwise adaptive lower bounds by a different construction.

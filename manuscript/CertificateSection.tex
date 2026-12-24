@@ -1,0 +1,89 @@
+\subsection{Certified three-site inversion and global identifiability}
+For positive ordered sites and positive weights, the eigenvalues of a
+rank-one update with load $s>0$ strictly interlace the unperturbed sites.
+They are the roots $\lambda$ of
+$1-s\sum_j w_j/(\lambda-x_j)=0$ in the $n-1$ finite gaps and above the
+largest site. The final root is at most $x_n+s\sum_jw_j$. Setting
+$S=\sum_j w_j/(\lambda-x_j)^2$, implicit differentiation gives
+\[
+ \partial_{x_j}\lambda=\frac{w_j}{S(\lambda-x_j)^2},\qquad
+ \partial_{w_j}\lambda=\frac{1}{S(\lambda-x_j)}.
+\]
+Thus on an ordered positive parameter box each root increases with every
+site, and the direction of monotonicity in a weight is determined by
+which side of the root its pole lies. Two rational corners therefore
+bound each root. Exact bisection and integer square-root enclosures give
+interval values of the half-energy readings and their Jacobian.
+
+\begin{theorem}[A posteriori global enclosure]\label{th:globalcert}
+Assume $N+k=2n$ and the unknown measure has at most $n$ atoms. Let its data
+lie in an interval vector $Y$. Suppose an admissible closed parameter box
+$X$ around $x_0$ has ordered positive distinct sites, positive weights,
+site range $(0,L]$ and masses at most one. If $A$ is a rational preconditioner matrix (local notation) and
+an interval Jacobian $J(X)$ encloses every Jacobian on $X$, with
+\[
+ \|I-AJ(X)\|_\infty<1,\qquad
+ x_0-A(\Phi(x_0)-Y)+(I-AJ(X))(X-x_0)\subseteq X,
+\]
+then for every feasible true data vector in $Y$ the true ordered
+parameters lie in $X$ and the measure has exactly $n$ atoms.
+\end{theorem}
+\begin{proof}
+For each $y\in Y$, the displayed bounds show that $x\mapsto
+x-A(\Phi(x)-y)$ is a contraction from $X$ to itself, using the mean-value
+integral along line segments. The norm bound makes $A$ invertible (since
+$AJ$ is invertible), so its fixed point solves $\Phi(x)=y$. For true data,
+this positive $n$-site candidate and the unknown measure have at most
+$2n$ active sites. Exact identifiability from \cite{prior} implies equality.
+The certificate is therefore global over the assumed $n$-atom class when
+it succeeds, not an algorithm guaranteed to find a contracting box.
+\end{proof}
+
+The interval-Newton principle is classical \cite{krawczyk}; the use of
+exact spectral identifiability turns the enclosure into a global guarantee
+on the specified model. A dependency-free rational implementation uses
+$a=1/2,h=0$, loads $1/4,2,20$, and $k=3$. The synthetic sites are
+$(1/8,3/4,15/8)$ and weights $(1/4,3/8,1/8)$. Starting at an alternating
+nearby parameter perturbation of magnitude $10^{-4}$, four Newton steps
+propose a rational centre. The script \texttt{secular\_certificate\_0521.py}
+reproduces this calculation.
+
+An independent Lean-certified witness uses the same exact centre $c$,
+truth, loads and radius $\rho=7\times10^{-8}$, with outward dyadic
+intervals of resolution $2^{-80}$. Its observation box $Y$ contains the
+original observation enclosure padded by $\pm10^{-12}$, and its
+preconditioner $A$ is the separately rounded dyadic approximation of
+the midpoint inverse, not the unrounded inverse of the Python script.
+The exact centre, preconditioner and interval endpoints are included
+in the certificate archive. For the actual joint spectral/moment map
+$\Phi$, the formalization proves all nine uniform secular-root
+enclosures, the physical root/reading correspondence, the implicit
+reading derivative and all thirty-six Jacobian entry bounds. In
+particular it verifies
+\[
+ \sup_{p\in\overline B_\infty(c,\rho)}
+ \|I-A\Phi'(p)\|_\infty\le\frac{496965}{10^6}<0.497,
+ \qquad
+ \sup_{y\in Y}\|A(\Phi(c)-y)\|_\infty
+ \le\frac{137251}{5\cdot10^{12}}.
+\]
+The resulting displacement bound is at most $6.223775\times10^{-8}$,
+strictly below $\rho$. All physical constraints (site order, range,
+positive weights and total mass bound) hold throughout the ball.
+The checked declarations \texttt{numeric\_certificate\_solution} and
+\texttt{numeric\_solution\_unique} establish a unique physical parameter solution within the stated ball
+for every real observation vector in
+$Y$. The declaration \texttt{numeric\_global\_certificate}
+proves that every feasible
+spectral measure with nonnegative sites and at most three indexed atoms whose
+data lie in $Y$ equals a measure represented within the ball. The
+additional checked support and admissibility theorems give exactly
+three active true sites, with strictly ordered reconstructed sites
+in $(0,2]$, positive weights and total weight at most one.
+The synthetic witness independently checks that each additive
+coordinate perturbation of magnitude at most $10^{-12}$ is covered and has
+a unique solution in the ball.
+This is a synthetic warm-start certificate, not a guarantee that
+Newton iteration from arbitrary initial data converges, or an
+experimental measurement trial. The Lean proof certifies the stated
+rational witness and not the history of the heuristic Newton steps.

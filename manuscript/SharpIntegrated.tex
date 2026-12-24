@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{12}{10}{8}{6}
+\usepackage{amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{linkblue}{RGB}{20,92,146}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+pdftitle={Sharp recovery from noisy rank-one energy shifts and moments},pdfauthor={Ali Reza Motavalli}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathrm{d}} 
+\title{Sharp recovery from noisy rank-one energy shifts and moments}
+\author{Ali Reza Motavalli\thanks{Independent researcher}}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We distinguish the effects of two kinds of noise in a nonlinear inverse
+spectral problem. Given finitely many rank-one fractional-trace shifts
+at $N$ distinct positive loads and $k$ noisy initial moments, with
+$N+k$ at least the number of active signed spectral sites, let $E$ and
+$\epsilon$ denote the respective maximum errors. For finite nonnegative
+measures on $[0,L]$ of masses at most one, put $M$ equal to the larger
+mass and $D$ equal to the uniform resolvent discrepancy on $[1,2]$.
+For $M>0$ we prove
+$D\le C_1M^{1-N}E+C_2\epsilon$ and hence
+$D\le (2C_1E)^{1/N}+2C_2\epsilon$.
+Both exponents are optimal, separately, even on fixed distinct positive sites.
+No minimum site separation or lower bound on site locations is imposed.
+The proof selects a cutoff using the numerator's $N$th positive root
+and retains common crossing-height factors in the signed integral test.
+Their cancellation prevents moment noise from inheriting the nonlinear
+reading exponent. This strengthens the exact-moment stability theorem
+in \cite{prior}. The principal weighted and uniform estimates and sharpness
+construction are machine-checked in spectral coordinates. We derive sharp bounded-Lipschitz and all-order Wasserstein recovery rates, including a mass-dependent phase transition and separated-group adaptation. We also obtain statistical minimax rates in a specified Gaussian coordinate experiment, an interior inverse theorem, and an exact rational three-atom certificate.
+\end{abstract}
+\noindent\textbf{Keywords.} Inverse spectral problem, rank-one perturbation,
+moment noise, sharp stability, resolvent.\\
+\textbf{MSC 2020.} 15A18, 47A55, 44A15, 65F22.
+
+\section{Setting and principal result}
+Let $0<a<1$, $h\ge0$, $L\ge0$, and $Z\subset(0,\infty)$ finite with $N=|Z|\ge1$.
+For a finite nonnegative atomic measure $\mu$ on $[0,L]$ write
+\[
+ R_\mu(t)=\int (t+x)^{-1}\,d\mu(x),\qquad
+ U_\mu(t)=\frac{R_\mu(t)}{1+hR_\mu(t)},\qquad
+ F_\mu(z)=\frac1{c_a}\int_0^\infty t^{a-1}\log(1+zU_\mu(t))\,dt,
+\]
+where $c_a=\int_0^\infty t^{a-1}\log(1+1/t)\,dt
+=\pi/(a\sin(\pi a))$ by the classical scalar Mellin evaluation.
+For a spectral measure
+$\mu=\sum_x\|E_x b\|^2\delta_x$ of a real PSD matrix $A$ and vector $b$,
+the determinant lemma and scalar Mellin identity give
+$F_\mu(z)=\mathrm{tr}(A+(h+z)bb^{\mathsf T})^a-\mathrm{tr}(A+hbb^{\mathsf T})^a$;
+see \cite{prior}. Repeated sites are merged, invisible sites omitted, and
+$x^0=1$ even at zero. Define $m_j(\mu)=\int x^j\,d\mu(x)$.
+
+\begin{theorem}[Separate sharp stability]\label{main}
+Fix $k\ge1$. There exist $C_1,C_2>0$ depending only on $a,h,L,Z,k$.
+For any pair of such measures $\mu,\nu$ of masses at most one and
+$|\supp(\mu-\nu)|\le N+k$, set
+\[
+\begin{aligned}
+ M&=\max\{\mu([0,L]),\nu([0,L])\},&
+ D&=\sup_{1\le t\le2}|R_\mu(t)-R_\nu(t)|,\\
+ E&=\max_{z\in Z}|F_\mu(z)-F_\nu(z)|,&
+ \epsilon&=\max_{0\le j<k}|m_j(\mu)-m_j(\nu)|.
+\end{aligned}
+\]
+Then for $M>0$,
+\[
+ \boxed{D\le C_1 M^{1-N}E+C_2\epsilon}.
+\]
+For every $M\in[0,1]$, including $M=0$,
+\[
+ D\le(2C_1E)^{1/N}+2C_2\epsilon.
+\]
+At $N=1$ the first bound already gives a uniform linear estimate.
+For $L>0$, neither exponent can be increased in a uniform inequality,
+even on a fixed set of $N+k$ distinct positive sites.
+\end{theorem}
+
+The initial target is the resolvent norm on a fixed positive window. The constant is not uniform in the load set. Later sections transfer the result to spectral transport and a specified statistical observation model.
+
+\section{Polynomial control and adaptive cutoff}
+Put $s=|\supp(\mu-\nu)|$ and write $\mu-\nu=\sum_{i=1}^s w_i\delta_{x_i}$
+with distinct $x_i\in[0,L]$ and nonzero $w_i$. Unless $s=0$,
+\[
+ R_\mu-R_\nu=\frac{p(t)}{P(t)},\qquad
+ P(t)=\prod_{i=1}^s(t+x_i),\quad
+ p(t)=\sum_iw_i\prod_{j\ne i}(t+x_j).
+\]
+Then $p\ne0$ by evaluation at $-x_i$ and $\deg p\le s-1$. On $[1,2]$,
+$P\ge1$ and
+\[
+ p=(U_\mu-U_\nu)P(1+hR_\mu)(1+hR_\nu),\qquad
+ P(1+hR_\mu)(1+hR_\nu)\le H_0:=(2+L)^{N+k}(1+h)^2.
+\]
+Also $0\le R_\mu,R_\nu\le M$ on that window, so $D\le M$.
+
+\begin{lemma}[Noisy numerator coefficients]
+Let $A=(1+L)^{N+k}$. For $j\ge N$, $|[t^j]p|\le A\epsilon$.
+\end{lemma}
+\begin{proof}
+Put $p_q(t)=\sum_i w_i x_i^q\prod_{j\ne i}(t+x_j)$.
+The exact polynomial relation
+$-tp_q=p_{q+1}-m_q(\mu-\nu)P$ gives
+\[
+ [t^j]p_q=m_q(\mu-\nu)[t^{j+1}]P-[t^{j+1}]p_{q+1}.
+\]
+Iterate $k$ times. The final coefficient vanishes as $j+k\ge N+k\ge s$.
+The $k$ coefficients of $P$ used in the iteration have distinct indices and are nonnegative; their sum is at most $P(1)\le(1+L)^{N+k}$. Taking absolute values proves the claim,
+with no division by inter-site gaps.
+\end{proof}
+
+\begin{lemma}[Factored evaluation]\label{fact}
+Suppose $p$ has at least $N$ positive roots counted with multiplicity, so
+$s=N+k'$ with $1\le k'\le k$. Let $r$ be the $N$th smallest such root
+and $R_0=\max(2,r)$. Then, for all $t\ge0$,
+\[
+ |p(t)|\le B\epsilon\max(R_0,t)^{s-1},\qquad
+ B=(1+L)^{N+k}\binom{N+k}{k-1}.
+\]
+\end{lemma}
+\begin{proof}
+Choose the first $N$ positive roots with multiplicity and successively
+divide by their monic linear factors. For a degree budget $d\ge k'$ and a factor $t-\rho$, $0<\rho\le R_0$, suppose the weighted top coefficients obey $|[t^{d-j}]f|\le A\epsilon R_0^j\binom{m+j}{j}$ for $0\le j<k'$, after $m$ divisions. The initial case $m=0$ follows from Lemma 2.1. For $f=(t-\rho)g$, descending synthetic division gives
+\[
+ |[t^{d-1-j}]g|\le A\epsilon R_0^j\sum_{i=0}^{j}\binom{m+i}{i}
+ = A\epsilon R_0^j\binom{m+1+j}{j}.
+\]
+After $N$ divisions the quotient has degree at most $k'-1$. Summing its weighted coefficients using the same Pascal identity gives
+\[
+ |g(t)|\le A\epsilon\binom{N+k'}{k'-1}\max(R_0,t)^{k'-1}.
+\]
+This prefactor is at most $B$ since $k'\le k$. Each removed factor has magnitude at most $\max(R_0,t)$, proving
+the lemma. Leading zero coefficients are allowed throughout.
+\end{proof}
+
+\section{Signed integral with crossing-height cancellation}
+Let $d=N+k-1\ge1$ and $P_* = \sup_{[1,2]}|p|$, so $D\le P_*$. We use a direct interpolation set in place of the coefficient window of \cite{prior}.
+\begin{lemma}[Positive-measure polynomial test set]\label{goodset}
+There is a compact set $J\subset[1,7/4]$ of Lebesgue measure at least $1/4$ such that
+\[
+ |p(t)|\ge \theta P_*,\qquad |t-x|\ge \xi(1+x)\quad(t\in J)
+\]
+for every positive root $x$ of $p$, where $\theta=d!/[2(14d)^d]$ and $\xi=1/(36d)$.
+\end{lemma}
+\begin{proof}
+Remove from $[1,7/4]$ the open intervals of radius $1/(12d)$ about all positive roots $x\le2$. The remaining compact set $K$ has measure at least $3/4-1/6=7/12$. For these roots $|t-x|/(1+x)\ge1/(36d)$ on $K$; if $x>2$, $(x-t)/(1+x)>1/12$. If the set of $t\in K$ with $|p(t)|<\theta P_*$ has measure at least $1/3$, greedily select $d+1$ points there separated by at least $1/(7d)$: at each of the first $d$ stages the union of excluded intervals has length at most $2/7<1/3$. Sort the points as $y_0<\cdots<y_d$. The Lagrange interpolation coefficients on $[1,2]$ have sum of absolute values at most
+\[
+ (7d)^d\sum_{j=0}^d\frac{1}{j!(d-j)!}=\frac{(14d)^d}{d!}.
+\]
+Hence $P_*\le P_*/2$, contradicting $p\ne0$. The remaining closed set $J=K\cap\{|p|\ge\theta P_*\}$ has measure at least $7/12-1/3=1/4$.
+\end{proof}
+
+For any list $\rho_i$ of $\ell<N$ positive roots, let
+$A_i=R_\mu(\rho_i)=R_\nu(\rho_i)$, $u_i=A_i/(1+hA_i)$,
+$w_i=u_i/(1+u_i)$ and $g_i=(1+\rho_i)w_i$.
+The notation $w_i$ here is local to this paragraph and denotes a
+positive height factor, not a signed measure weight.
+For $M>0$, $A_i\ge M/(\rho_i+L)>0$, whence
+\[
+ g_i\ge \frac{(1+\rho_i)M}{\rho_i+L+(1+h)M}
+      \ge \frac{M}{1+L+h}=:\gamma.
+\]
+For $t\in J$ and $P_t=R_\mu(t)$ or $R_\nu(t)$, positivity of the measure
+and $t+x\le2+L$ give
+$|A_i-P_t|\ge |t-\rho_i|A_i/(2+L)$.
+Using the preload identity and $P_t\le1$ yields
+\[
+ \frac{|u_i-U_\mu(t)|}{1+u_i}\ge
+ \frac{|t-\rho_i|}{(2+L)(1+h)}w_i,
+\]
+and the same holds for $U_\nu$. Both loaded responses are nonincreasing
+and share value $u_i$ at $\rho_i$, so every intermediate height $y$
+satisfies the identical lower bound. In particular on the window the
+lower bound is $q g_i$, $q=\xi/((2+L)(1+h))\in(0,1]$.
+
+Choose an orientation $\sigma=\pm1$ and let
+\[
+ H'(y)=\sigma\frac{\prod_{i=1}^\ell(u_i-y)/(1+u_i)}
+                      {\prod_{z\in Z}(1+zy)}
+      =\sum_{z\in Z}c_z\frac{z}{1+zy},\quad
+ H(y)=\sum_{z\in Z}c_z\log(1+zy).
+\]
+Distinct loads give simple poles; the residues satisfy
+\[
+ \sum_{z\in Z}|c_z|\le B_Z=
+ \sum_{z\in Z}\frac{\max(1,z)^{N-1}}{z\prod_{w\in Z\setminus\{z\}}|z-w|}.
+\]
+This follows by evaluating the cleared numerator at $y=-1/z$.
+On the window every intermediate $y$ belongs to $[0,1]$, so with
+$G=\prod_i g_i$ and $\Pi=\prod_{z\in Z}(1+z)$,
+\[
+ |H'(y)|\ge q^{N-1}G/\Pi,\qquad G\ge\gamma^{N-1}.
+\]
+Here an empty product is one, and the inequalities use $0<q,\gamma\le1$.
+Whenever the quotient of $p$ by the chosen root factors has constant sign
+on an interval of $t>0$, choose $\sigma$ to match that sign. For every
+intermediate $y$, monotonicity makes $(t-\rho_i)(u_i-y)>0$ off the roots.
+The mean value theorem then gives $H(U_\mu)-H(U_\nu)\ge0$ throughout that
+interval. Multiplicities do not change this conclusion.
+
+\begin{proof}[Proof of Theorem \ref{main}, upper bound]
+The case $\mu=\nu$ is immediate. Define
+\[
+ c_0=\frac{2^{a-1}\theta q^{N-1}}{4\Pi H_0}.
+\]
+If $p$ has fewer than $N$ positive roots, take all of them. The quotient
+has constant sign on $(0,\infty)$, and the window estimate, mean value
+theorem and Mellin representation give
+\[
+ c_0 G P_*\le
+ \int_0^\infty t^{a-1}\bigl(H(U_\mu(t))-H(U_\nu(t))\bigr)\,dt
+ \le c_a B_Z E .
+\]
+It follows that $D\le c_a B_Z(1+L+h)^{N-1}M^{1-N}E/c_0$.
+
+Otherwise apply Lemma \ref{fact}. If $r\le2$, then
+$D\le B2^d\epsilon$. If $r>2$, select exactly the positive roots
+strictly below $r$, counted with multiplicity, whose number is less than $N$, so the quotient
+has constant sign on $(0,r)$. The preceding signed lower bound holds
+on $J\subset(0,r)$. For $t\ge r$, all intermediate heights belong
+to $[0,u_i]$ for every selected root. Thus
+$|H'(y)|\le W=\prod_i w_i\le G$; unlike a constant bound on the kernel,
+this retains the same height dependence as the lower bound.
+Since $R_0=r$ and $P(t)\ge t^s$, Lemma \ref{fact} gives
+$|U_\mu-U_\nu|\le|R_\mu-R_\nu|\le B\epsilon/t$.
+All integrals are absolutely convergent by the defining Mellin integrals (each nonnegative logarithm is integrable with the displayed weight). The magnitude of the tail integral is therefore at most
+$BW\epsilon r^{a-1}/(1-a)\le 2^{a-1}BG\epsilon/(1-a)$.
+Consequently
+\[
+ c_0G P_*\le c_a B_Z E+\frac{2^{a-1}BG\epsilon}{1-a}.
+\]
+Dividing by $G>0$ and using $G\ge \gamma^{N-1}$ only on the
+reading-error term proves the desired separate estimate. One choice is
+\[
+ C_1=c_a B_Z(1+L+h)^{N-1}/c_0,\qquad
+ C_2=\max\{B2^d,2^{a-1}B/((1-a)c_0)\}.
+\]
+These are finite, explicit upper bounds, not optimal constants. For $N=k=2$, $a=1/2$, $h=0$, $L=2$, $Z=\{1,2\}$, they are approximately $3.5\cdot10^{12}$ and $4.25\cdot10^{13}$, respectively. Although much smaller than the coefficient-window estimates, they are still vacuous at noise $10^{-6}$ compared with $D\le1$. The local interval certificate below has a different role.
+If $D\le2C_2\epsilon$ the uniform split estimate follows;
+otherwise $D/2\le C_1M^{1-N}E$ and $D\le M$ imply $D^N\le2C_1E$.
+\end{proof}
+
+\section{Sharpness on the two separate slices}
+For $L>0$, choose $N+k$ distinct positive sites fixed once and for all.
+The prescribed coincidence and extrapolation theorems of \cite{prior}
+give pairs of disjointly supported nonnegative measures of combined
+mass $\tau\in(0,1]$ tending to zero with $k$ exact initial moments, exactly $N-1$
+prescribed matching readings, last reading error $O(\tau^N)$ and
+$D\ge c\tau$ for some $c>0$ independent of $\tau$.
+This shows the reading exponent $1/N$ cannot be increased, and
+the factor $M^{1-N}$ cannot be improved. The lower bound follows
+from injectivity of the fixed-site rational evaluation and compactness
+of the unit $\ell_1$ sphere.
+
+For the moment-error slice, apply the same prescribed coincidence
+theorem with all $N$ readings prescribed and $k-1$ initial moments exact,
+on the same $N+k$ sites. The first unmatched moment is the $(k-1)$st
+and $\epsilon=|m_{k-1}(\mu)-m_{k-1}(\nu)|\le L^{k-1}\tau$.
+Again $D\ge c\tau$. Together with the upper bound when $E=0$,
+this gives $\epsilon\asymp D\asymp M\asymp\tau$.
+No exponent $>1$, nor additional vanishing factor of $M$ in the
+moment term, can hold uniformly. This argument also works with
+a fixed zero site for the moment slice. When $N+k=2n$, strict alternation gives exactly $n$ nonzero atoms on each side, consistent with the class considered next.
+
+\input{TransportSection}
+\input{ClusterSection}
+\input{StatisticalSection}
+\section{A posteriori reconstruction certificate}
+The result has an algorithmic consequence without making a claim
+about global solver complexity. Assume the true measure and a trial candidate
+each have at most $n$ atoms, $2n\le N+k$, and both satisfy the mass and site
+bounds. If observed readings and moments have known absolute error intervals
+of radii $e_0$ and $\varepsilon_0$ and a candidate's residuals are bounded by
+$e'$ and $\varepsilon'$ respectively, then its resolvent discrepancy from
+the true measure is at most
+\[
+ (2C_1(e_0+e'))^{1/N}+2C_2(\varepsilon_0+\varepsilon').
+\]
+If the candidate mass is $M_0>0$, the stronger local certificate is $D\le C_1M_0^{1-N}(e_0+e')+C_2(\varepsilon_0+\varepsilon')$, since $M\ge M_0$ and $1-N\le0$. This separates the accuracy requirements on the two channels. It can be
+used to certify any proposed candidate irrespective of the method that
+generated it. The precise a posteriori estimate has been machine-checked
+as \texttt{Probe.noisy\_candidate\_certificate}.
+
+\paragraph{Two-site demonstration.}
+For $a=1/2,h=0$, two candidate sites $x_0,x_1$ and masses $w_0,w_1$,
+the trace of the square root after load $s$ is exactly
+\[
+ \sqrt{x_0+x_1+s(w_0+w_1)
+       +2\sqrt{x_0x_1+s(w_0x_1+w_1x_0)}}.
+\]
+A search fixes the reported zeroth and first moment centres, solves for
+the two weights given trial sites, and uses a damped numerical Newton
+iteration only to propose rational candidates. The residual verification
+does not trust that iteration: each square root is bracketed by
+consecutive rational numbers of denominator $2^{70}$ using integer
+square-root inequalities. In four synthetic examples (separated sites,
+one site zero, a near collision, and very small total mass), with both
+data error radii $10^{-6}$ and loads $\{1,2\}$, all four candidates had
+certified reading residual at most $5\cdot10^{-7}$ and moment residual
+at most $3\cdot10^{-11}$. The synthetic inputs below specify the true sites and weights; the reading centers are the midpoint of the exact root enclosure plus $(+,-)10^{-6}/3$, and the moment centers are the exact mass and first moment plus $10^{-6}/5$ and minus $10^{-6}/7$, respectively. All radii are $10^{-6}$ and $L=2$. Exact rational candidate and data-generation details are reproduced by the supplied script. Rounded candidate tuples $(x_0,x_1;w_0,w_1)$ are listed after the residual table.
+\begin{center}\small
+\begin{tabular}{lccrr}
+Case & true sites & true weights & read residual & moment residual\\ \hline
+Separated & $(1/4,7/8)$ & $(3/8,1/2)$ & $2.77\cdot10^{-12}$ & $6.04\cdot10^{-12}$\\
+Zero site & $(0,7/8)$ & $(3/8,1/2)$ & $3.53\cdot10^{-7}$ & $1.85\cdot10^{-11}$\\
+Near collision & $(1/2,501/1000)$ & $(3/8,1/2)$ & $4.50\cdot10^{-7}$ & $8.88\cdot10^{-12}$\\
+Tiny mass & $(1/4,7/8)$ & $(3/80000,1/20000)$ & $3.34\cdot10^{-7}$ & $2.40\cdot10^{-11}$
+\end{tabular}
+\end{center}
+\begin{center}\small
+\begin{tabular}{lcc}
+Case & fitted sites & fitted weights\\ \hline
+Separated & $(0.2498026934,0.8745991270)$ & $(0.3745612832,0.5004389168)$\\
+Zero site & $(0,0.8749988438)$ & $(0.3749997026,0.5000004974)$\\
+Near collision & $(0.5005711509,1.8750475959)$ & $(0.8750002000,0)$\\
+Tiny mass & $(0.1568421171,0.7273653305)$ & $(0.0000189437,0.0000687563)$
+\end{tabular}
+\end{center}
+
+A separate interval-propagation demonstration for the separated example
+uses exact rational boxes for ordered site locations and the reported
+moment bands. For a separated box, solve the two moment equations by
+interval arithmetic to enclose the weights. Since at fixed ordered sites
+$R_\mu$ is increasing in both the total mass and the mass on the smaller
+site, the extrema of these quantities, together with the site endpoints,
+give lower and upper resolvents and hence lower and upper readings. In particular if the interval for $w_0$ is $[w_-,w_+]$ and the total mass interval is $[m_-,m_+]$, use $\min(w_-,m_-)$ and $\min(w_+,m_+)$ with the corresponding endpoint mass (the weight and mass intervals have already been intersected with $[0,1]$ and pruned if inconsistent). Both bracketing weights are nonnegative. Endpoints are adjusted to maintain the site order. The $1/100$ run uses unperturbed reading/moment centers with the same error radii; the four proposed-candidate tests above use perturbed centers.
+Discard a box only when a certified reading interval misses the observed
+band; otherwise retain or subdivide it. Bound the uniform resolvent
+difference of each retained box from the rational candidate using direct
+resolvent monotonicity over a partition of $[1,2]$, or the simpler bound
+from the paired weight and site deviations. The breadth-first
+implementation certified a resolvent error less than $1/100$ simultaneously
+for every feasible two-site measure in the first synthetic example:
+106,147 processed boxes, 52,997 pruned, 77 settled, no pending boxes.
+The exact rational upper bound is rounded upward to $1/100$ for reporting.
+The universal theorem certificate and the interval implementation serve
+different purposes; the latter demonstrates a modest but nonvacuous
+finite instance. These synthetic experiments are not empirical physical
+data. The specific interval program uses reproducible exact arithmetic.
+Its reading monotonicity, ordered mass monotonicity and atom-pair error
+bound have been formalized in Lean; the complete branching execution is
+not a Lean theorem. No polynomial-time complexity or
+general practical conditioning claim is made.
+
+\input{CertificateSection}
+\section{Relation to previous work and scope of novelty}
+The rank-one determinant and spectral shift theory is classical; see
+Dobosevych and Hryniv \cite{dh}, whose inverse theorem uses a known
+unperturbed operator and the full perturbed spectrum. Linear generalized
+moment and Stieltjes sampling problems, including Chebyshev-system
+certificates, are studied by de Castro and Gamboa \cite{dcg}; their
+measurement functionals are linear in the unknown measure.
+Ou \cite{ou} uses multipoint Pad\'e approximation of Stieltjes functions
+to recover dynamic permeability and tortuosity from finite-frequency
+data; this is a related rational-reconstruction method rather than
+the mixed fractional-trace noise problem.
+Wu and Yang \cite{wy} bound Wasserstein error of atomic
+probability measures from ordinary moments, including the separated-group
+exponent and gap-dependent interpolation estimate used above.
+Batenkov, Goldman and Yomdin
+\cite{bgy} study Fourier sample noise and clustered
+nodes. Their observables differ from the mixed nonlinear setting here. The transport and adaptive comparison arguments above use classical moment-comparison ingredients, whereas the separated-channel phase transition and witnesses depend on the nonlinear probe map. The specific contribution here is the separate
+sharp exponents and mass dependence for mixed nonlinear fractional-trace
+readings and ordinary moments, uniform in site collisions in the
+resolvent norm. Our predecessor \cite{prior} proves the exact-moment
+case within the research programme motivated by arithmetic tensor geometry;
+the present stability proof uses spectral geometry and polynomial roots,
+not an extension of the global arithmetic tensor comparison theorem.
+To our knowledge, an equivalent split-noise theorem has not previously
+been established.
+
+\section{Verification and contribution record}
+The formalization uses Lean 4.34.1 and pinned mathlib. Each theorem
+below is stated in the supplied spectral-coordinate model (finite
+labels, nonnegative sites and squared real weights); repeated sites
+and zero weights are allowed unless an interior hypothesis explicitly
+excludes them. The accompanying archive records complete statements,
+axiom queries and source-only strict compilation and native kernel
+replay receipts. The principal checked declarations use only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.24\linewidth}p{0.70\linewidth}@{}}
+\hline
+Claim & Checked mathematical scope \\
+\hline
+Split stability and sharpness & \raggedright
+\texttt{noisy\_split\_stability}, \texttt{stable\_noisy\_window},
+\texttt{pure\_moment\_sharp\_family}, and
+\texttt{no\_better\_exponent\_any}: constants precede all finite label
+types; nonlinear readings, noisy moments, pointwise window inequality
+and separate sharpness families. The exact polynomial test-set,
+Pascal coefficient and normalized separator estimates are assembled in
+\texttt{exact\_stable\_window} and
+\texttt{exact\_stability\_resolvent\_distance}, with the displayed
+$C_1,C_2$ (using the positive scalar integral defining $c_a$). \tabularnewline[3pt]
+Transport and groups & \raggedright
+\texttt{uniform\_spectral\_rate}, \texttt{uniform\_spectral\_bl},
+\texttt{adaptive\_bl\_actual}, \texttt{adaptive\_cost\_actual}:
+crossing flux, moments and separated groups; only the true measure
+is required to meet the group certificate. The finite coupling gives
+an upper bound on the infimum over all finite Borel couplings with
+the stated atomic marginals, and coupling extraction gives lower
+bounds. The archive verifies the BL integral test supremum, transport
+triangle inequality for these spectra, and fixed-truth metric
+measurability in the stated labelled classes. \tabularnewline[3pt]
+Interior inverse & \raggedright
+\texttt{interior\_local\_inverse},
+\texttt{physical\_moment\_weight\_slice},
+\texttt{physical\_reading\_weight\_slice}: strict first derivative,
+invertible Jacobian, inverse identities and actual weight-changing
+curves on the stated positive, distinct-site interior. No claim of
+formal all-order smoothness. \tabularnewline[3pt]
+Statistical experiment & \raggedright
+\texttt{stats\_spectral\_expected\_upper},
+\texttt{stats\_observation\_law} and the indexed risk declarations:
+independent real Gaussian coordinate law, measurable countable
+selector, integrable noise proxy and actual Gaussian two-point
+overlap. Lower bounds quantify over measurable finite-labelled atomic
+estimators; the explicit grouped, collision, vanishing-mass and
+singleton witnesses are checked in their respective regimes. \tabularnewline[3pt]
+Global enclosure & \raggedright
+\texttt{spectral\_global\_certificate}: contraction, actual spectral
+identifiability, and equality of the recovered spectral measure.
+\texttt{numeric\_global\_certificate} and the synthetic witness
+discharge the actual derivative, norm, residual, injectivity and
+self-map hypotheses for the specified rational example, including
+every componentwise $10^{-12}$ observation perturbation and uniqueness
+inside the ball; exact true support cardinality and physical constraints. \tabularnewline
+\hline
+\end{tabular}
+\end{center}
+The normalization $c_a=\pi/(a\sin(\pi a))$ is also
+formalized in \texttt{exact\_mellin\_normalization}, using improper
+integration by parts, the beta-integral substitution and Euler reflection.
+The sub-Gaussian extension is not a separate kernel-checked statement. The two-site interval-branching execution is also not formalized; its cited auxiliary estimates are. The Lean checks concern the specified
+mathematical model, not experimental calibration, numerical speed,
+historical novelty, or independent human peer review.
+
+\paragraph{Contributions and AI use.}
+Ali Reza Motavalli directed the research scope, including the general $N,k$ setting and the separate moment-noise exponent. OpenAI ChatGPT contributed to mathematical development, formalization, computations, literature review and drafting; Google Gemini contributed mathematical reasoning and critique.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{prior} A. R. Motavalli.
+\href{https://github.com/alirezmota-zo/sharp-rank-one-energy-recovery/releases/tag/v1.0.0}{Sharp recovery from rank-one energy shifts}.
+Unrefereed preprint, v1.0.0, 23 December 2026.
+\bibitem{dh} O. Dobosevych and R. Hryniv.
+Direct and inverse spectral problems for rank-one perturbations of self-adjoint operators.
+\emph{Integral Equations Operator Theory} 93 (2021), article 18.
+\href{https://doi.org/10.1007/s00020-021-02630-y}{DOI}.
+\bibitem{dcg} Y. de Castro and F. Gamboa.
+Exact reconstruction using Beurling minimal extrapolation.
+\emph{J. Math. Anal. Appl.} 395 (2012), 336--354.
+\href{https://doi.org/10.1016/j.jmaa.2012.05.011}{DOI}. \href{https://arxiv.org/abs/1103.4951}{arXiv:1103.4951}.
+\bibitem{ou} M.-J. Y. Ou.
+On reconstruction of dynamic permeability and tortuosity from data at distinct frequencies.
+\emph{Inverse Problems} 30 (2014), 095002.
+\href{https://doi.org/10.1088/0266-5611/30/9/095002}{DOI}.
+\bibitem{wy} Y. Wu and P. Yang.
+Optimal estimation of Gaussian mixtures via denoised method of moments.
+\emph{Ann. Statist.} 48 (2020), 1981--2007. \href{https://doi.org/10.1214/19-AOS1873}{DOI}.
+\href{https://arxiv.org/abs/1807.07237}{arXiv:1807.07237}.
+\bibitem{bgy} D. Batenkov, G. Goldman and Y. Yomdin.
+Super-resolution of near-colliding point sources.
+\emph{Information and Inference} 10 (2021), 515--572. \href{https://doi.org/10.1093/imaiai/iaaa005}{DOI}.
+\href{https://arxiv.org/abs/1904.09186}{arXiv:1904.09186}.
+\bibitem{rw} P. Rigollet and J. Weed. Uncoupled isotonic regression via minimum Wasserstein deconvolution. \emph{Information and Inference} 8 (2019), 691--717. \href{https://doi.org/10.1093/imaiai/iaz006}{DOI}. \href{https://arxiv.org/abs/1806.10648}{arXiv:1806.10648}.
+\bibitem{donoho} D. L. Donoho and R. C. Liu. Geometrizing rates of convergence, II. \emph{Ann. Statist.} 19 (1991), 633--667. \href{https://doi.org/10.1214/aos/1176348114}{DOI}.
+\bibitem{krawczyk} R. Krawczyk. Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken. \emph{Computing} 4 (1969), 187--201. \href{https://doi.org/10.1007/BF02234767}{DOI}.
+\end{thebibliography}
+\end{document}

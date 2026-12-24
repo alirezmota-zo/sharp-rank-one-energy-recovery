@@ -1,0 +1,176 @@
+% Private analytic draft, pending complete proof and source audit.
+\section{Local invertibility and statistical recovery}
+\subsection{The interior Jacobian}
+On the open parameter space of $n$ distinct strictly positive sites
+$0<x_1<\cdots<x_n<L$ and positive weights, put
+$\Phi=(F(z):z\in Z;\,m_j:0\le j<k)$, where $N+k=2n$.
+\begin{theorem}[Interior inverse and weight-changing directions]\label{th:jac}
+The map $\Phi$ is strictly differentiable and its derivative is nonsingular at every point of this
+parameter space. If $n\ge2$, its restriction to a fixed positive mass has
+local directions changing at least one weight to first order while keeping
+all moments fixed, and also while keeping all readings fixed if $k\ge2$.
+\end{theorem}
+\begin{proof}
+On compact interior parameter neighborhoods, the integrand for each derivative
+is bounded by an integrable multiple of $t^{a-1}/(1+t)$, by the positive lower bound on the sites and bounded weights. The first derivatives are continuous by the same domination, so differentiation under the integral and strict differentiability are justified. A tangent
+resolvent has the form
+\[
+ V(t)=\sum_{i=1}^n\left(\frac{\dot w_i}{t+x_i}
+ -\frac{w_i\dot x_i}{(t+x_i)^2}\right)=\frac{v(t)}{\prod_i(t+x_i)^2}.
+\]
+Vanishing derivatives of the first $k$ moments imply by the expansion at
+infinity that $\deg v\le 2n-k-1=N-1$. The derivative of a reading is
+\[
+ \dot F(z)=c_a^{-1}\int_0^\infty
+ \frac{t^{a-1}zV(t)}{(1+hR(t))^2(1+zU(t))}\,dt.
+\]
+The strictly decreasing positive function $U$ maps each positive sign-change
+root $r$ of $V$ to a distinct height $U(r)$. If $V\not\equiv0$ has at most
+$N-1$ such roots, the rational function
+$H'(y)=\pm\prod_r(U(r)-y)/\prod_{z\in Z}(1+zy)$,
+with sign chosen to match $V$, is a linear combination of $z/(1+zy)$ by
+partial fractions. Hence the corresponding linear combination of derivatives
+of the readings is the integral of a nonnegative, nonzero integrable
+function, a contradiction. Thus $V=0$; uniqueness of simple and double
+partial fractions and $w_i>0$ give $\dot w_i=\dot x_i=0$.
+
+For the second assertion, the site-only derivatives of the $k-1$ higher
+moments have rank $\min(k-1,n)$ by the Vandermonde determinant. Consequently
+the $N$-dimensional kernel of all moment derivatives (including mass)
+is strictly larger than its site-only subspace of dimension
+$n-\min(k-1,n)$ when $n\ge2$. For the reading kernel we first show that
+site-only derivatives of the readings have rank $\min(N,n)$. Indeed any
+nonzero combination of $m$ functions $(t+x_i)^{-r}$ with distinct positive
+$x_i$ and $r>0$ has at most $m-1$ distinct positive sign-change zeros. This
+follows by induction using Rolle's theorem: drop zero terms, then divide by $(t+x_1)^{-r}$ and
+differentiate; after dividing the derivative by the positive
+$r(t+x_1)^{r-1}$ the remaining sum has $m-1$ terms of power $r+1$,
+with nonzero coefficients multiplied by $x_i-x_1$. The base case is immediate.
+For $r=2$ and any subset of at most $N$ site columns, the same rational
+separator therefore proves independence of their reading derivatives.
+For fixed mass, the kernel of all reading derivatives has dimension $k-1$;
+its site-only subspace has dimension $n-\min(N,n)<k-1$ when $n\ge2$ and
+$k\ge2$. In both cases choose a tangent outside the site-only subspace.
+The inverse function theorem applied to a straight coordinate path in the
+corresponding data slice produces the required local curve, because
+$D\Phi$ is nonsingular. Along this curve at least one weight differs by
+$c\tau$ for small parameter $\tau$, while sites vary by $O(\tau)$. A fixed
+neighborhood of that atom is separated from the other neighborhoods;
+any coupling must carry the weight imbalance across a fixed positive
+distance. Hence $W_p\ge c_p\tau^{1/p}$ for every finite $p\ge1$.
+\end{proof}
+
+This also proves local Lipschitz inverse estimates at interior points,
+without implying a globally convergent algorithm. More explicitly, for a
+true $n$-atomic measure with minimum site gap $\Delta_*>0$ and minimum
+weight $w_*>0$, tents of radius $\min(1,\Delta_*/2)/2$ and sufficiently
+small $B$ force a bijection to the fitted sites and fitted weights
+$>w_*/2$. Write these pairs as $(x_i,y_i)$ and set
+$Q_i(t)=\prod_{j\ne i}(t-x_j)(t-y_j)$. Integrating
+$(t-x_i)Q_i(t)$ against the signed difference kills all but the fitted
+$i$th contribution; $|Q_i(y_i)|\ge(\Delta_*/2)^{2n-2}$ and the degree
+is at most $2n-1$. The moment estimate gives $|y_i-x_i|\le C D$.
+Integrating $Q_i$ and using its bounded derivative similarly gives
+$|w_i-\widehat w_i|\le C D$; for $n=1$ use the constant $Q_i=1$.
+Thus separate site and weight errors are locally linear in $E+\epsilon$,
+with constants depending on the nonvanishing weights and site gaps.
+
+\subsection{A specified noise model and minimax rates}
+Assume $L>0$. These are results for a statistical experiment, not claims about a particular
+physical detector. Write $d=2n-1$ and suppose the coordinate averages have
+independent centered Gaussian noise with standard deviations $\eta_R$ for
+readings and $\eta_M$ for moments. For $T$ independent Gaussian repetitions of
+fixed-variance measurements these equal $\sigma_R/\sqrt T,\sigma_M/\sqrt T$.
+The deterministic-to-statistical upper-bound argument also applies to centered sub-Gaussian coordinates at these scales. The exact Gaussian experiment is the one formalized below. For known mass omit the mass coordinate; at $k=1$ there is no remaining moment channel. All risks below are expected metric errors, not squared errors. Lower bounds apply to every Borel measurable finite-labelled atomic estimator with the indicated mass and site constraints; allowing a larger fixed finite label set for the estimate does not change the two-point argument. Constants may depend on fixed model parameters.
+
+Consider an approximate minimum-residual estimator based on the maximum noise-normalized coordinate
+residual over measures with at most $n$ atoms in $[0,L]$ and total mass at
+most one (or the known mass $M$ supplied to the estimator). For measurability choose a countable dense subset of the finite-dimensional noise-normalized measurement image, with one feasible preimage for each chosen point. Select the first candidate within one of the infimum residual. This avoids assuming a computable or attained minimum. For $U$ the sum of the absolute coordinate noises normalized by their own standard deviations (which dominates the maximum), the
+true parameter is feasible for the infimum; hence
+\[
+ E\le\eta_R(2U+1),\qquad \epsilon\le\eta_M(2U+1).
+\]
+The relevant moments of $2U+1$ of orders in $[0,1]$ are finite in fixed dimension, so all deterministic upper bounds translate into the same powers of $\eta_R,\eta_M$ for expected error. Exact supplied coordinates are incorporated by conditioning on their values, restricting the feasible class, and omitting them from the noisy observation vector; a fully omitted channel contributes zero. The selector is measurable for each such conditional class, not asserted jointly measurable across all supplied exact values. The known-varying-mass minimax rate is uniform over the supplied positive masses, not a rate at each fixed mass; mass zero has zero loss. Additional exact data need not preserve the lower-bound witnesses. The estimator does not
+use cluster parameters. For every fixed cluster separation and positive
+minimum group mass, the group theorem applies unconditionally: outside its
+small-error regime use bounded metric diameters together with the global
+$B^d\le CD$ estimate.
+
+For Gaussian lower bounds, choose a separated-channel witness for which each noisy coordinate differs by at most one of its own standard deviations. After coordinatewise normalization the two mean vectors differ by at most one in each coordinate. On the cube of side two centered at their midpoint, both standard product-normal densities are bounded below by a fixed positive constant depending only on the number of noisy coordinates. Consequently their density overlap is bounded below by a positive constant independent of the noise scales. The triangle inequality for the metric and integration against the smaller density give a two-point expected-risk lower bound equal to a fixed positive multiple of the witness distance. This elementary overlap proof avoids a separate divergence inequality. A maximum of the two lower bounds is equivalent, up to constants,
+to their sum.
+
+For unknown mass and $\rho=D,B$, the varying-mass and colliding witnesses
+of Theorems~\ref{main} and \ref{th:transport} have exactly $n$ atoms on each
+side when $N+k=2n$. The fixed-mass interior curves in Theorem~\ref{th:jac}
+give linear resolvent lower bounds on either admissible channel (the nonzero
+tangent resolvent is nonzero on the window); the colliding witnesses give
+fixed-mass $B$ lower bounds. For known but varying mass, the unnormalized
+$W_p$ lower bounds use the disjoint alternating witnesses without a baseline:
+vanishing mass gives reading power $1/(pN)$ and moment power $1/p$; collisions
+give power $1/d$ on each admissible channel. For fixed positive mass, the
+collisions and weight-changing curves give $1/\max(p,d)$ on each admissible
+channel. In the exceptional one-atom, known-mass case, $N=k=1$ and
+$F(z)=(x+(h+z)M)^a-(x+hM)^a$ is strictly decreasing with derivative magnitude
+bounded below on $[0,L]$ (use the one-sided limit at $x=0,h=0$). Therefore
+$W_p=M^{1/p}|x-y|$ has the fixed-mass linear rate for every $p$.
+
+For the cluster-adaptive separate-channel lower bounds, replace each of the
+$b-1$ common background atoms in the previous joint-noise construction by
+a pair of sites at separation $\delta^{d_b}$, with the remaining $d_b+1$
+sites in one cluster at spacing $\delta$. All $2n$ sites have products
+$|P'(-x_i)|=\Theta(\delta^{d_b})$ because intergroup distances are fixed and
+positive. For the reading channel use signed weights proportional to
+$\delta^{d_b}/\prod_{j\ne i}(x_i-x_j)$, which vanish on every moment of order
+at most $2n-2$ by the leading coefficient of Lagrange interpolation;
+normalize to fixed combined mass. The weights alternate and each has magnitude
+bounded above and below independent of $\delta$. The resolvent numerator is
+constant of order $\delta^{d_b}$ by partial fractions and the readings
+are $O(\delta^{d_b})$ by integration on positive sites.
+For the moment channel use the predecessor's exact prescribed coincidences
+on the same sites with all $N$ readings and $k-1$ moments exactly matched.
+As before, $v(t)=\pm\epsilon\prod_{\ell=1}^N(t-r_\ell)$ with all $r_\ell>0$.
+The ratios $\prod_\ell(x_i+r_\ell)/\prod_\ell(x_j+r_\ell)$ are bounded above and below
+uniformly because every site is in a fixed interval $[\ell,L]$ with
+$\ell>0$, independently of the roots. It follows from the residue formula
+and fixed combined mass that every alternating weight has magnitude
+bounded below independently of $\delta$, and that
+$\epsilon\le C\delta^{d_b}$. In both cases a bounded Lipschitz test
+alternating $\pm\delta/2$ on the main cluster and zero on the distant sites
+gives $B\ge c\delta$; when masses agree it also gives $W_p\ge c_p\delta$.
+The weights guarantee a positive minimum group mass depending on the
+chosen fixed geometry. The checked collision lower constructions use
+the exhibited fixed geometry inside $[\ell,\ell+2+2(b-1)]$ with
+$\ell>0$, gaps at least one and compatible sufficiently small group-mass
+thresholds; in the checked equal-mass construction the supplied mass lies in
+$(0,1/2]$. We do not claim that these checked witnesses cover
+every fixed mass or every interval length. For $p>d_b$, the checked
+weight-changing interior curves apply at any supplied positive
+mass at most one and strictly feasible separated-group geometry
+with positive interior weights and distinct sites, giving
+$W_p\ge c\tau^{1/p}$.
+
+In summary, putting $q=\max(d,p)$ and $q_b=\max(d_b,p)$, the rates (up to
+fixed multiplicative constants for sufficiently small noise) are:
+\[
+\begin{array}{c|c|l}
+ \text{loss}&\text{mass regime}&\text{rate}\\\hline
+ D&\text{unknown, varying}&\eta_R^{1/N}+\eta_M\\
+ D&\text{fixed known}&\eta_R+\eta_M\\
+ B&\text{unknown or fixed}&\eta_R^{1/d}+\eta_M^{1/d}\\
+ W_p&\text{known, varying}&\eta_R^{1/\max(d,pN)}+\eta_M^{1/q}\\
+ W_p&\text{fixed known, }n\ge2&\eta_R^{1/q}+\eta_M^{1/q}\\
+ B&\text{separated groups, any mass}&\eta_R^{1/d_b}+\eta_M^{1/d_b}\\
+ W_p&\text{separated groups, known mass, }n\ge2&\eta_R^{1/q_b}+\eta_M^{1/q_b}
+\end{array}
+\]
+In both separated-group rows mass is at least $bw_*$; for the $W_p$ row it is known, fixed or varying. Drop the moment term when mass is known and $k=1$. In the fixed known-mass
+one-atom case all $W_p$ have rate $\eta_R$. The group upper bounds are uniform over the feasible masses (subject
+to the stated fixed thresholds), whereas group lower bounds require
+the exhibited collision geometries and masses or the stated strict-slack
+curve hypotheses. The table gives sharp rates on these compatible
+classes, not a universal lower bound for all fixed group constraints. These minimax
+claims are for coordinate noise only, and the minimum-residual estimator
+is not claimed polynomial-time computable. The two-point modulus strategy
+is classical (Donoho--Liu \cite{donoho}); Wu--Yang's adaptive ordinary-moment analysis \cite{wy}
+provides a close methodological precedent, whereas the exact-coincidence
+witnesses here apply to the nonlinear mixed measurements.
