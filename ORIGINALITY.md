@@ -1,4 +1,4 @@
-# Literature and originality scope (v2.0.0)
+# Literature and originality scope
 
 The targeted literature review is described in manuscript section 8 and the citations there. The original review inspected rank-one spectral shift reconstruction, Stieltjes inversion, finite fractional energy/trace probes, generalized Chebyshev systems, moment inversion, separated-source stability, and vanishing-mass effects. The current paper includes nonlinear mixed-reading and moment-noise results, and explicitly credits prior moment-comparison methods rather than claiming them as new.
 
