@@ -5,7 +5,7 @@ authors:
   - family-names: Motavalli
     given-names: Ali Reza
     orcid: "https://orcid.org/0009-0002-7640-125X"
-date-released: 2026-12-24
+date-released: 2026-12-26
 repository-code: "https://github.com/alirezmota-zo/sharp-rank-one-energy-recovery"
 url: "https://github.com/alirezmota-zo/sharp-rank-one-energy-recovery"
 license: CC-BY-4.0
@@ -26,4 +26,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0002-7640-125X"
   year: 2026
   url: "https://github.com/alirezmota-zo/sharp-rank-one-energy-recovery"
-  notes: "Unrefereed preprint, 24 December 2026."
+  notes: "Unrefereed preprint, revised 26 December 2026."
